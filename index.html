@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -9,29 +9,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #091016;
-      --bg-elevated: #0f1922;
-      --card: #13202b;
-      --card-hover: #182937;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.28);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
+      /* Crisp Daytime Oral-Care Palette */
+      --bg: #f3f7fa;
+      --bg-elevated: #e8f0f6;
+      --card: #ffffff;
+      --card-hover: #f8fbfd;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --text-muted: #475569;
       --text-dim: #64748b;
 
-      /* Multi-tone Oral Care Palette */
-      --mint: #2dd4bf;
-      --mint-soft: rgba(45, 212, 191, 0.14);
-      --sky: #38bdf8;
-      --sky-soft: rgba(56, 189, 248, 0.14);
-      --coral: #fb7185;
-      --coral-soft: rgba(251, 113, 133, 0.14);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --emerald: #10b981;
-      --emerald-soft: rgba(16, 185, 129, 0.14);
-      --violet: #a78bfa;
-      --violet-soft: rgba(167, 139, 250, 0.14);
+      /* Fresh Multi-Tone Accents (tuned for high contrast on light backgrounds) */
+      --mint: #0d9488;
+      --mint-bright: #14b8a6;
+      --mint-soft: rgba(13, 148, 136, 0.10);
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.10);
+      --coral: #e11d48;
+      --coral-soft: rgba(225, 29, 72, 0.09);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+      --violet: #7c3aed;
+      --violet-soft: rgba(124, 58, 237, 0.10);
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 18px 42px rgba(13, 148, 136, 0.12);
 
       --radius: 16px;
       --radius-sm: 12px;
@@ -54,8 +60,8 @@
       -webkit-tap-highlight-color: transparent;
       -webkit-text-size-adjust: 100%;
       background:
-        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.07), transparent 34%),
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.13), transparent 38%),
+        radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
         var(--bg);
       color: var(--text);
     }
@@ -92,7 +98,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 16, 22, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -113,20 +119,20 @@
       align-items: center;
       gap: 9px;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       letter-spacing: 0.02em;
       color: var(--text);
     }
 
     .brand-dot {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--mint), var(--sky));
+      background: linear-gradient(135deg, var(--mint-bright), var(--sky));
       display: grid;
       place-items: center;
-      color: #062126;
-      box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28);
     }
 
     .topbar-right {
@@ -140,7 +146,7 @@
       font-weight: 700;
       color: var(--mint);
       background: var(--mint-soft);
-      border: 1px solid rgba(45, 212, 191, 0.25);
+      border: 1px solid rgba(13, 148, 136, 0.22);
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
@@ -155,6 +161,7 @@
       color: var(--text);
       font-size: 0.8rem;
       font-weight: 700;
+      box-shadow: var(--shadow-sm);
       transition: background 0.18s ease, border-color 0.18s ease;
     }
 
@@ -165,15 +172,15 @@
 
     .progress-track {
       width: 100%;
-      height: 3px;
-      background: rgba(148, 163, 184, 0.1);
+      height: 3.5px;
+      background: rgba(15, 23, 42, 0.06);
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--mint), var(--sky));
+      background: linear-gradient(90deg, var(--mint-bright), var(--sky));
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -183,7 +190,7 @@
       width: 100%;
       max-width: 580px;
       margin: 0 auto;
-      padding: 20px 16px 112px;
+      padding: 22px 16px 112px;
       display: flex;
       flex-direction: column;
     }
@@ -212,15 +219,15 @@
       align-items: center;
       gap: 6px;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--sky);
       margin-bottom: 10px;
     }
 
     .q-title {
-      font-size: 1.32rem;
+      font-size: 1.35rem;
       line-height: 1.48;
       font-weight: 800;
       color: var(--text);
@@ -228,22 +235,21 @@
     }
 
     .q-sub {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 20px;
     }
 
-    /* Upgraded Duotone Icon Badge */
+    /* Upgraded Duotone Icon Badge (Light Theme) */
     .icon-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid transparent;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -253,12 +259,12 @@
       display: block;
     }
 
-    .badge-mint { background: linear-gradient(135deg, rgba(45,212,191,0.22), rgba(45,212,191,0.06)); color: var(--mint); border-color: rgba(45,212,191,0.28); }
-    .badge-sky { background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(56,189,248,0.06)); color: var(--sky); border-color: rgba(56,189,248,0.28); }
-    .badge-coral { background: linear-gradient(135deg, rgba(251,113,133,0.22), rgba(251,113,133,0.06)); color: var(--coral); border-color: rgba(251,113,133,0.28); }
-    .badge-amber { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(245,158,11,0.06)); color: var(--amber); border-color: rgba(245,158,11,0.28); }
-    .badge-emerald { background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(16,185,129,0.06)); color: var(--emerald); border-color: rgba(16,185,129,0.28); }
-    .badge-violet { background: linear-gradient(135deg, rgba(167,139,250,0.22), rgba(167,139,250,0.06)); color: var(--violet); border-color: rgba(167,139,250,0.28); }
+    .badge-mint { background: linear-gradient(135deg, #ccfbf1, #f0fdfa); color: var(--mint); border-color: #99f6e4; }
+    .badge-sky { background: linear-gradient(135deg, #e0f2fe, #f0f9ff); color: var(--sky); border-color: #bae6fd; }
+    .badge-coral { background: linear-gradient(135deg, #ffe4e6, #fff1f2); color: var(--coral); border-color: #fecdd3; }
+    .badge-amber { background: linear-gradient(135deg, #fef3c7, #fffbeb); color: var(--amber); border-color: #fde68a; }
+    .badge-emerald { background: linear-gradient(135deg, #d1fae5, #ecfdf5); color: var(--emerald); border-color: #a7f3d0; }
+    .badge-violet { background: linear-gradient(135deg, #ede9fe, #f5f3ff); color: var(--violet); border-color: #ddd6fe; }
 
     /* Landing / Host Picker */
     .hero-pill {
@@ -267,7 +273,7 @@
       gap: 7px;
       background: var(--mint-soft);
       color: var(--mint);
-      border: 1px solid rgba(45, 212, 191, 0.25);
+      border: 1px solid rgba(13, 148, 136, 0.22);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -293,6 +299,7 @@
       text-align: start;
       color: var(--text);
       min-height: 68px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
@@ -303,28 +310,30 @@
     .host-card:hover {
       background: var(--card-hover);
       border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .host-card.selected {
       border-color: var(--mint);
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), var(--card));
-      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 8px 24px rgba(0, 0, 0, 0.25);
+      background: linear-gradient(135deg, #f0fdfa, #ffffff);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18), var(--shadow-md);
     }
 
     .host-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       flex-shrink: 0;
+      border: 1px solid transparent;
     }
 
     .host-name {
       font-weight: 700;
-      font-size: 0.96rem;
+      font-size: 0.97rem;
     }
 
     /* Q1: Segmented Timeline */
@@ -339,7 +348,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 18px 6px;
-      min-height: 82px;
+      min-height: 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -349,6 +358,7 @@
       font-weight: 700;
       font-size: 0.85rem;
       text-align: center;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
@@ -356,20 +366,21 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: var(--text-dim);
+      background: #cbd5e1;
       transition: all 0.18s ease;
     }
 
     .timeline-btn.selected {
       border-color: var(--sky);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18), var(--card));
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.15);
+      background: linear-gradient(180deg, #e0f2fe, #ffffff);
+      color: var(--sky);
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16), var(--shadow-md);
     }
 
     .timeline-btn.selected .timeline-dot {
       background: var(--sky);
       transform: scale(1.35);
-      box-shadow: 0 0 10px var(--sky);
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.2);
     }
 
     /* Q2: 2x3 Visual Icon Cards */
@@ -384,7 +395,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 16px 13px;
-      min-height: 112px;
+      min-height: 114px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -392,9 +403,10 @@
       text-align: center;
       gap: 10px;
       color: var(--text);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.89rem;
+      font-weight: 700;
       line-height: 1.38;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
@@ -405,13 +417,12 @@
 
     .visual-card.selected {
       border-color: var(--mint);
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.14), var(--card));
-      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.2), 0 8px 20px rgba(0, 0, 0, 0.22);
+      background: linear-gradient(180deg, #f0fdfa, #ffffff);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18), var(--shadow-md);
     }
 
     .visual-card.selected .icon-badge {
-      transform: scale(1.06);
-      box-shadow: 0 0 16px rgba(45, 212, 191, 0.28);
+      transform: scale(1.07);
     }
 
     /* Q3: Rising Frequency Meter */
@@ -432,9 +443,10 @@
       justify-content: space-between;
       gap: 14px;
       color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.94rem;
       text-align: start;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
@@ -449,7 +461,7 @@
     .freq-bars span {
       width: 6px;
       border-radius: 3px;
-      background: rgba(148, 163, 184, 0.22);
+      background: #e2e8f0;
       transition: background 0.18s ease;
     }
 
@@ -461,12 +473,12 @@
 
     .freq-card.selected {
       border-color: var(--emerald);
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), var(--card));
+      background: linear-gradient(90deg, #ecfdf5, #ffffff);
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16), var(--shadow-md);
     }
 
     .freq-card.selected .freq-bars span.active {
       background: var(--emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
     }
 
     /* Q4: Pain Point Chips */
@@ -474,13 +486,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       background: var(--coral-soft);
       color: var(--coral);
-      border: 1px solid rgba(251, 113, 133, 0.3);
+      border: 1px solid rgba(225, 29, 72, 0.25);
       margin-bottom: 14px;
     }
 
@@ -489,7 +501,7 @@
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 14px 12px;
-      min-height: 108px;
+      min-height: 110px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -498,26 +510,28 @@
       text-align: center;
       color: var(--text);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.38;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
     .pain-card.selected {
       border-color: var(--coral);
-      background: linear-gradient(180deg, rgba(251, 113, 133, 0.16), var(--card));
-      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.22);
+      background: linear-gradient(180deg, #fff1f2, #ffffff);
+      box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.16), var(--shadow-md);
     }
 
-    /* Concept Showcase Card (Unmistakably NOT a Question) */
+    /* Concept Showcase Card (Bright Fresh Daylight Product Reveal) */
     .concept-hero {
       background:
-        radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.22), transparent 60%),
-        linear-gradient(180deg, #10242c 0%, #0d1720 100%);
-      border: 1.5px solid rgba(45, 212, 191, 0.38);
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.20), transparent 50%),
+        radial-gradient(circle at 12% 0%, rgba(20, 184, 166, 0.20), transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1.5px solid rgba(13, 148, 136, 0.30);
       border-radius: 22px;
       padding: 24px 18px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+      box-shadow: var(--shadow-lg);
     }
 
     .concept-badge {
@@ -526,9 +540,9 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(45, 212, 191, 0.16);
-      color: var(--mint);
-      border: 1px solid rgba(45, 212, 191, 0.35);
+      background: #ccfbf1;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
       font-size: 0.8rem;
       font-weight: 800;
       margin-bottom: 12px;
@@ -538,11 +552,11 @@
       font-size: 1.48rem;
       font-weight: 800;
       margin-bottom: 10px;
-      color: #ffffff;
+      color: #0f172a;
     }
 
     .concept-desc {
-      color: #cbd5e1;
+      color: #334155;
       font-size: 0.95rem;
       line-height: 1.65;
       margin-bottom: 20px;
@@ -556,8 +570,8 @@
     }
 
     .story-step {
-      background: rgba(9, 16, 22, 0.6);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 14px;
       padding: 14px 8px;
       display: flex;
@@ -565,12 +579,13 @@
       align-items: center;
       text-align: center;
       gap: 8px;
+      box-shadow: var(--shadow-sm);
     }
 
     .story-num {
       font-size: 0.72rem;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
     .story-label {
@@ -588,11 +603,12 @@
     .benefit-pill {
       font-size: 0.78rem;
       font-weight: 700;
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
+      background: #ffffff;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      color: #0f766e;
+      box-shadow: var(--shadow-sm);
     }
 
     /* Q5: Conviction Bar */
@@ -616,6 +632,7 @@
       font-weight: 700;
       font-size: 0.94rem;
       text-align: start;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
@@ -626,11 +643,11 @@
       flex-shrink: 0;
     }
 
-    .conviction-btn.selected[data-tone="1"] { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
-    .conviction-btn.selected[data-tone="2"] { border-color: #f97316; background: rgba(249, 115, 22, 0.14); }
-    .conviction-btn.selected[data-tone="3"] { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
-    .conviction-btn.selected[data-tone="4"] { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
-    .conviction-btn.selected[data-tone="5"] { border-color: #10b981; background: rgba(16, 185, 129, 0.16); }
+    .conviction-btn.selected[data-tone="1"] { border-color: #dc2626; background: #fef2f2; }
+    .conviction-btn.selected[data-tone="2"] { border-color: #ea580c; background: #fff7ed; }
+    .conviction-btn.selected[data-tone="3"] { border-color: #d97706; background: #fffbeb; }
+    .conviction-btn.selected[data-tone="4"] { border-color: #0284c7; background: #f0f9ff; }
+    .conviction-btn.selected[data-tone="5"] { border-color: #059669; background: #ecfdf5; }
 
     /* Q6-Q10: Connected Dot-Scale */
     .attr-hero {
@@ -642,12 +659,14 @@
       align-items: center;
       gap: 14px;
       margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
     }
 
     .attr-text {
       font-weight: 700;
       font-size: 1.02rem;
       line-height: 1.45;
+      color: var(--text);
     }
 
     .dot-scale {
@@ -670,14 +689,15 @@
       color: var(--text);
       font-weight: 800;
       font-size: 1.15rem;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
     .dot-btn.selected {
       border-color: var(--mint);
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.22), var(--card));
-      color: var(--mint);
-      box-shadow: 0 0 18px rgba(45, 212, 191, 0.18);
+      background: linear-gradient(180deg, #ccfbf1, #ffffff);
+      color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.18), var(--shadow-md);
     }
 
     .scale-labels {
@@ -701,32 +721,34 @@
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 18px 12px 16px;
+      padding: 20px 12px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 10px;
       color: var(--text);
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
     .sku-card.selected {
       border-color: var(--mint);
-      background: linear-gradient(180deg, rgba(45, 212, 191, 0.15), var(--card));
-      box-shadow: 0 0 22px rgba(45, 212, 191, 0.16);
+      background: linear-gradient(180deg, #f0fdfa, #ffffff);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.20), var(--shadow-md);
     }
 
     .value-badge {
       position: absolute;
       top: -10px;
-      background: linear-gradient(90deg, var(--emerald), var(--mint));
-      color: #04221d;
+      background: linear-gradient(90deg, var(--emerald), var(--mint-bright));
+      color: #ffffff;
       font-size: 0.68rem;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
     }
 
     .pack-box {
@@ -736,7 +758,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      color: #062126;
+      color: #ffffff;
       letter-spacing: 0.02em;
     }
 
@@ -744,14 +766,14 @@
       width: 64px;
       height: 78px;
       background: linear-gradient(145deg, #38bdf8, #0284c7);
-      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.22);
     }
 
     .pack-60 {
       width: 78px;
       height: 92px;
       background: linear-gradient(145deg, #2dd4bf, #0d9488);
-      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.25);
     }
 
     .sku-price {
@@ -773,7 +795,7 @@
     }
 
     .quiet-btn {
-      background: var(--bg-elevated);
+      background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 13px 15px;
@@ -782,13 +804,14 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       font-weight: 600;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
     .quiet-btn.selected {
       border-color: var(--amber);
       color: var(--text);
-      background: rgba(245, 158, 11, 0.12);
+      background: #fffbeb;
     }
 
     /* Q12: VALS Cards */
@@ -810,27 +833,29 @@
       text-align: start;
       color: var(--text);
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.45;
+      box-shadow: var(--shadow-sm);
       transition: all 0.18s ease;
     }
 
     .vals-card.selected {
       border-color: var(--violet);
-      background: linear-gradient(90deg, rgba(167, 139, 250, 0.15), var(--card));
+      background: linear-gradient(90deg, #f5f3ff, #ffffff);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.16), var(--shadow-md);
     }
 
-    /* End Screen Thank You Card */
+    /* End Screen Personalized Thank You Card */
     .thankyou-card {
       background:
-        radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.18), transparent 62%),
-        var(--card);
-      border: 1px solid rgba(45, 212, 191, 0.28);
+        radial-gradient(circle at 50% 0%, rgba(20, 184, 166, 0.16), transparent 60%),
+        #ffffff;
+      border: 1px solid rgba(13, 148, 136, 0.25);
       border-radius: 22px;
       padding: 32px 22px;
       text-align: center;
       margin-top: 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-lg);
     }
 
     .check-orb {
@@ -840,25 +865,38 @@
       margin: 0 auto 18px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--mint), var(--emerald));
-      color: #04221d;
-      box-shadow: 0 0 32px rgba(45, 212, 191, 0.35);
+      background: linear-gradient(135deg, var(--mint-bright), var(--emerald));
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(13, 148, 136, 0.28);
     }
 
     .thanks-host {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: var(--mint);
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
 
+    .thanks-special {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
     .thanks-quote {
-      font-size: 0.96rem;
-      color: #e2e8f0;
-      line-height: 1.65;
-      margin-top: 8px;
+      font-size: 0.98rem;
+      color: #334155;
+      line-height: 1.7;
+      margin-top: 10px;
+      font-weight: 600;
     }
 
     /* Sticky Bottom Action Bar */
@@ -868,7 +906,7 @@
       left: 0;
       right: 0;
       z-index: 50;
-      background: rgba(9, 16, 22, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
@@ -897,8 +935,8 @@
     }
 
     .btn-back {
-      background: var(--card);
-      color: var(--text);
+      background: #f1f5f9;
+      color: #334155;
       border: 1.5px solid var(--border-strong);
       flex: 0 0 auto;
       min-width: 96px;
@@ -907,12 +945,12 @@
     .btn-next {
       flex: 1;
       background: linear-gradient(135deg, var(--mint), var(--sky));
-      color: #052028;
-      box-shadow: 0 6px 22px rgba(45, 212, 191, 0.25);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.25);
     }
 
     .btn-next:disabled {
-      opacity: 0.35;
+      opacity: 0.38;
       cursor: not-allowed;
       box-shadow: none;
       transform: none;
@@ -1004,7 +1042,7 @@
     };
 
     // =========================================================================
-    // HOSTS (Zero-bias attribution + warm end-screen message)
+    // HOSTS (Distinct, authentic thank-you voices — zero job titles)
     // =========================================================================
     const HOSTS = [
       {
@@ -1012,9 +1050,10 @@
         name: { ar: "محمود", en: "Mahmoud" },
         initial: "M",
         cls: "badge-mint",
+        accent: "شكراً بجد • Thank you",
         msg: {
-          ar: "شكراً جداً لوقتك ورأيك الصريح — مساهمتك دي فرقت معانا فعلاً في إننا نبني فكرة قريبة من الناس بجد.",
-          en: "Thank you so much for your time and honest input — it genuinely helps us build something people actually want."
+          ar: "كل إجابة هنا بتفرّق فعلاً في الصورة الكبيرة. شكراً لوقتك وصراحتك — خليت الداتا دي تستاهل التعب.",
+          en: "Every single answer genuinely sharpens the bigger picture. Thank you for your time and honesty — you made this worth building."
         }
       },
       {
@@ -1022,9 +1061,10 @@
         name: { ar: "أحمد صبحي", en: "Ahmed Sobhy" },
         initial: "A",
         cls: "badge-sky",
+        accent: "مظبوطة بالملّي • Spot on",
         msg: {
-          ar: "تسلم إيدك إنك شاركت معانا — كل تفصيلة قلتها بتساعدنا نطلع بنتيجة مظبوطة ومختلفة.",
-          en: "Appreciate you taking a moment to jump in — every detail you shared helps us shape this the right way."
+          ar: "تسلم إيدك بجد! التفاصيل الصغيرة اللي شاركتها هي اللي بتظبط الفكرة من أول رسمة لحد ما تبقى واقع.",
+          en: "Really appreciate it! The little details you shared are what turn a rough sketch into something built right."
         }
       },
       {
@@ -1032,9 +1072,10 @@
         name: { ar: "مروة", en: "Marwa" },
         initial: "M",
         cls: "badge-violet",
+        accent: "ありがとうございます • Arigatou",
         msg: {
-          ar: "ممتنين جداً لمشاركتك ووقتك الجميل — رأيك واضح ومهم أوي بالنسبالنا، شكراً ليك!",
-          en: "Truly grateful for your time and thoughtful answers — your perspective means a lot to us!"
+          ar: "ありがとうございます！ شكراً من القلب على وقتك وهدوئك وإنت بتجاوب — رأيك وصل بكل وضوح وفرق معانا كتير أوي.",
+          en: "ありがとうございます (Arigatou gozaimasu)! Thank you so much for your calm, thoughtful time — Merci, Danke, and Shukran for helping us make this better."
         }
       },
       {
@@ -1042,9 +1083,10 @@
         name: { ar: "أحمد سعد", en: "Ahmed Saad" },
         initial: "S",
         cls: "badge-amber",
+        accent: "تم التسليم بنجاح • Verified",
         msg: {
-          ar: "شكراً على وقتك والتزامك بالاستبيان لآخر سؤال — إجاباتك إضافة حقيقية للمشروع.",
-          en: "Thank you for sticking with us through every question — your answers add real value to our project."
+          ar: "التزامك إنك توصل لآخر سؤال محل تقدير كبير جداً. شكراً على دقتك ووضوح إجاباتك.",
+          en: "Sticking through every single question is genuinely appreciated. Thank you for your clarity and attention to detail."
         }
       },
       {
@@ -1052,9 +1094,10 @@
         name: { ar: "شادي", en: "Shadi" },
         initial: "Sh",
         cls: "badge-emerald",
+        accent: "مكالمة موفقة • Big Thanks",
         msg: {
-          ar: "منور الدنيا يا بطل! شكراً إنك خصصت دقيقتين من يومك وشاركتنا رأيك بكل صراحة.",
-          en: "Really appreciate you carving out two minutes of your day to share your honest take with us!"
+          ar: "عاش جداً يا بطل! شكراً إنك خصصت دقيقتين من يومك وشاركتنا رأيك بكل صراحة وخفة دم — نورت الدنيا.",
+          en: "Huge thanks for carving out two minutes of your day and sharing your honest take — you totally made our day!"
         }
       }
     ];
@@ -1082,7 +1125,7 @@
         id: "Q2",
         type: "icon-grid",
         eyebrow: { ar: "02 • يومك عامل إزاي", en: "02 • Daily Routine" },
-        title: { ar: "أنهي حاجة من دول بتوصف شغلك أو وضعك الحالي؟", en: "Which of these best describes what you do?" },
+        title: { ar: "أي حاجة من دول بتوصف شغلك أو وضعك الحالي؟", en: "Which of these best describes what you do?" },
         sub: { ar: "اختار الإجابة الأنسب ليك دلوقتي.", en: "Select the option that fits best." },
         options: [
           { value: "Student", icon: "student", cls: "badge-sky", ar: "طالب / طالبة", en: "Student" },
@@ -1097,7 +1140,7 @@
         id: "Q3",
         type: "freq",
         eyebrow: { ar: "03 • عاداتك الحالية", en: "03 • Current Habit" },
-        title: { ar: "في آخر شهر، كنت بتستخدم حاجة لرائحة الفم وإنت بره البيت كم مرة؟", en: "In the past month, how often did you freshen your breath while out?" },
+        title: { ar: "خلال آخر شهر، كنت بتستخدم حاجة لرائحة الفم وإنت بره البيت كم مرة؟", en: "In the past month, how often did you freshen your breath while out?" },
         sub: { ar: "زي لبان، نعناع، سبراي للفم، أو غسول.", en: "Gum, mints, mouth spray, or mouthwash." },
         options: [
           { value: "Never", level: 1, ar: "مابستخدمش خالص", en: "Never" },
@@ -1113,10 +1156,10 @@
         maxSelect: 2,
         eyebrow: { ar: "04 • اللي بيضايقك", en: "04 • Pain Points" },
         title: { ar: "إيه أكتر حاجة بتضايقك في غسول / المضمضة العادية؟", en: "What bothers you most about regular liquid mouthwash?" },
-        sub: { ar: "اختار لحد اختيارين بالكتير.", en: "Choose up to 2 options." },
+        sub: { ar: "اختار بحد أقصى اختيارين .", en: "Choose up to 2 options." },
         options: [
           { value: "Bottle too big", icon: "bottle", cls: "badge-coral", ar: "الإزازة كبيرة وصعب أشيلها", en: "Bottle too big to carry" },
-          { value: "Can leak", icon: "leak", cls: "badge-sky", ar: "ممكن تدلق في الشنطة", en: "Can leak in my bag" },
+          { value: "Can leak", icon: "leak", cls: "badge-sky", ar: "ممكن تقع في الشنطة", en: "Can leak in my bag" },
           { value: "Need sink", icon: "sink", cls: "badge-amber", ar: "لازم حوض أو حمام", en: "Need a sink or bathroom" },
           { value: "Expensive", icon: "price", cls: "badge-violet", ar: "سعره غالي", en: "It's expensive" },
           { value: "Too strong / burns", icon: "flame", cls: "badge-coral", ar: "طعمه قوي / بيلسع", en: "Too strong / burns" },
@@ -1133,11 +1176,11 @@
         title: { ar: "لو Britt موجود في الأماكن اللي بتشتري منها عادةً، تفتكر هتشتريه؟", en: "If Britt were available where you usually shop, how likely are you to buy it?" },
         sub: { ar: "اختار أقرب إجابة لإحساسك الأولي.", en: "Pick your honest gut reaction." },
         options: [
-          { value: "Definitely would not buy", tone: 1, color: "#ef4444", ar: "أكيد مش هشتريه", en: "Definitely would not buy" },
-          { value: "Probably would not buy", tone: 2, color: "#f97316", ar: "غالباً مش هشتريه", en: "Probably would not buy" },
-          { value: "Not sure", tone: 3, color: "#f59e0b", ar: "مش متأكد", en: "Not sure" },
-          { value: "Probably would buy", tone: 4, color: "#38bdf8", ar: "غالباً هشتريه", en: "Probably would buy" },
-          { value: "Definitely would buy", tone: 5, color: "#10b981", ar: "أكيد هشتريه", en: "Definitely would buy" }
+          { value: "Definitely would not buy", tone: 1, color: "#dc2626", ar: "أكيد مش هشتريه", en: "Definitely would not buy" },
+          { value: "Probably would not buy", tone: 2, color: "#ea580c", ar: "غالباً مش هشتريه", en: "Probably would not buy" },
+          { value: "Not sure", tone: 3, color: "#d97706", ar: "مش متأكد", en: "Not sure" },
+          { value: "Probably would buy", tone: 4, color: "#0284c7", ar: "غالباً هشتريه", en: "Probably would buy" },
+          { value: "Definitely would buy", tone: 5, color: "#059669", ar: "أكيد هشتريه", en: "Definitely would buy" }
         ]
       },
       {
@@ -1156,7 +1199,7 @@
         cls: "badge-amber",
         eyebrow: { ar: "07 • الأهمية (2 من 5)", en: "07 • Importance (2 of 5)" },
         title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
-        attr: { ar: "بيشتغل بسرعة — نَفَسك يبقى حلو في أقل من دقيقة", en: "Works fast — fresh breath in under a minute" }
+        attr: { ar: "بيشتغل بسرعة - نَفَسك يبقى حلو في أقل من دقيقة", en: "Works fast — fresh breath in under a minute" }
       },
       {
         id: "Q8",
@@ -1165,7 +1208,7 @@
         cls: "badge-mint",
         eyebrow: { ar: "08 • الأهمية (3 من 5)", en: "08 • Importance (3 of 5)" },
         title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
-        attr: { ar: "خفيف على الفم — من غير لسعة الكحول", en: "Gentle on the mouth — no alcohol burn" }
+        attr: { ar: "خفيف على الفم : من غير لسعة الكحول", en: "Gentle on the mouth — no alcohol burn" }
       },
       {
         id: "Q9",
@@ -1183,25 +1226,25 @@
         cls: "badge-violet",
         eyebrow: { ar: "10 • الأهمية (5 من 5)", en: "10 • Importance (5 of 5)" },
         title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
-        attr: { ar: "أقدر أستخدمه في أي مكان من غير حوض أو كوباية", en: "Can use it anywhere, without a sink or cup" }
+        attr: { ar: "أقدر أستخدمه في أي مكان", en: "Can use it anywhere, without a sink or cup" }
       },
       {
         id: "Q11",
         type: "sku",
         eyebrow: { ar: "11 • اختيار العبوة والسعر", en: "11 • Pack & Price" },
-        title: { ar: "لو قررت تشتري Britt، هتختار أنهي علبة؟", en: "If you decided to buy Britt, which pack would you choose?" },
-        sub: { ar: "قارن بين الحجمين وسعر الاستخدام الواحد.", en: "Compare pack sizes and cost per use." }
+        title: { ar: "لو قررت تشتري Britt، هتختار أي عبوة؟", en: "If you decided to buy Britt, which pack would you choose?" },
+        sub: { ar: "قارن بين الحجمين وسعر الاستخدام للمرة الواحدة.", en: "Compare pack sizes and cost per use." }
       },
       {
         id: "Q12",
         type: "vals",
         eyebrow: { ar: "12 • آخر سؤال", en: "12 • Final Question" },
-        title: { ar: "أنهي جملة من دول شبهك أكتر؟", en: "Which of these sounds most like you?" },
+        title: { ar: "أي جملة من دول شبهك أكتر؟", en: "Which of these sounds most like you?" },
         sub: { ar: "اختار العبارة الأقرب لأسلوبك في الاختيار.", en: "Pick the statement closest to you." },
         options: [
           { value: "Practical & goal-focused", icon: "target", cls: "badge-sky", ar: "أنا مركز في شغلي وأهدافي، وبشتري الحاجة العملية اللي بتوفر وقتي", en: "I'm focused on my work and goals, and I buy what's practical and saves time" },
           { value: "Early adopter / trend", icon: "spark", cls: "badge-mint", ar: "بحب أجرب الحاجات والتريندات الجديدة قبل معظم الناس", en: "I like trying new things and trends before most people" },
-          { value: "Trust & value", icon: "shield", cls: "badge-amber", ar: "بفضّل الماركات اللي أعرفها وواثق فيها، ويهمني آخد قيمة قصاد فلوسي", en: "I stick to brands I know and trust, and I care about value for money" },
+          { value: "Trust & value", icon: "shield", cls: "badge-amber", ar: "بفضّل البراندات اللي أعرفها وواثق فيها، ويهمني آخد قيمة قصاد فلوسي", en: "I stick to brands I know and trust, and I care about value for money" },
           { value: "None", icon: "compass", cls: "badge-violet", ar: "ولا واحدة فيهم بتوصفني", en: "None of these really describes me" }
         ]
       },
@@ -1390,7 +1433,7 @@
               <h2 class="concept-title">${state.lang === "ar" ? "أقراص غسول فم جافة في جيبك" : "Pocket-Sized Dry Mouthwash Tablets"}</h2>
               <p class="concept-desc">
                 ${state.lang === "ar"
-                  ? "قرص صغير ناشف بتكسّره بسنانك، وبعدين تاخد بُقّ مية وتمضمض حوالي 30 ثانية. بيشتغل زي غسول الفم، ومن غير كحول، وبييجي في علبة صغيرة تتشال في جيبك – من غير كوباية ولا حوض."
+                  ? "قرص صغير  بتكسّره بسنانك، و نص كوباية مية وتمضمض حوالي 30 ثانية. بيشتغل زي غسول الفم، ومن غير كحول، في علبة صغيرة تتشال في جيبك."
                   : "A small dry tablet you crush between your teeth, then take a sip of water and swish for about 30 seconds. It works like mouthwash, it's alcohol-free, and it comes in a pocket-sized pack — no cup or sink needed."}
               </p>
               <div class="storyboard">
@@ -1402,7 +1445,7 @@
                 <div class="story-step">
                   <span class="icon-badge badge-sky">${ICONS.sip}</span>
                   <span class="story-num">02</span>
-                  <span class="story-label">${state.lang === "ar" ? "بُقّ مية" : "Sip Water"}</span>
+                  <span class="story-label">${state.lang === "ar" ? "نص كوب ماء" : "Sip Water"}</span>
                 </div>
                 <div class="story-step">
                   <span class="icon-badge badge-emerald">${ICONS.swish}</span>
@@ -1413,7 +1456,7 @@
               <div class="benefit-pills">
                 <span class="benefit-pill">${state.lang === "ar" ? "بدون كحول" : "Alcohol-Free"}</span>
                 <span class="benefit-pill">${state.lang === "ar" ? "حجم الجيب" : "Pocket-Sized"}</span>
-                <span class="benefit-pill">${state.lang === "ar" ? "من غير حوض" : "No Sink Needed"}</span>
+                <span class="benefit-pill">${state.lang === "ar" ? "في أي مكان" : "No Sink Needed"}</span>
               </div>
             </div>
           </section>
@@ -1428,7 +1471,7 @@
               ${step.options.map(opt => `
                 <button type="button" class="conviction-btn ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}" data-tone="${opt.tone}">
                   <span>${t(opt)}</span>
-                  <span class="conviction-pill" style="background:${opt.color}; box-shadow:0 0 10px ${opt.color}66;"></span>
+                  <span class="conviction-pill" style="background:${opt.color}; box-shadow:0 0 8px ${opt.color}55;"></span>
                 </button>
               `).join("")}
             </div>
@@ -1522,6 +1565,7 @@
               <h2 class="q-title" style="margin-bottom:6px;">${state.lang === "ar" ? "تم إرسال إجاباتك بنجاح" : "Your answers are in"}</h2>
               <p class="q-sub" style="margin-bottom:0;">${state.lang === "ar" ? "شكراً لمشاركتك في استبيان Britt." : "Thank you for participating in the Britt survey."}</p>
               <div class="thanks-host">${state.lang === "ar" ? `رسالة من ${t(host.name)}` : `A note from ${t(host.name)}`}</div>
+              <div class="thanks-special">${host.accent}</div>
               <p class="thanks-quote">${t(host.msg)}</p>
             </div>
           </section>
