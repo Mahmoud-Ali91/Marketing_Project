@@ -2,577 +2,965 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Britt — Consumer Survey</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Cairo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Britt — استبيان منتج جديد</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #091016;
-      --surface: #121C26;
-      --surface-elevated: #182633;
-      --border: #26394A;
-      --border-strong: #39556E;
-      --text: #F0F6FC;
-      --muted: #8FA3B5;
+      --bg-elevated: #0f1922;
+      --card: #13202b;
+      --card-hover: #182937;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
 
-      /* Multi-tone Oral-Care Palette */
-      --mint: #2DD4BF;
-      --mint-hover: #5EEAD4;
-      --sky: #38BDF8;
-      --emerald: #10B981;
-      --amber: #F59E0B;
-      --coral: #FB7185;
-      --rose-deep: #F43F5E;
+      /* Multi-tone Oral Care Palette */
+      --mint: #2dd4bf;
+      --mint-soft: rgba(45, 212, 191, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --coral: #fb7185;
+      --coral-soft: rgba(251, 113, 133, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+
+      --radius: 16px;
+      --radius-sm: 12px;
+      --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-en: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
     }
 
     html, body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(45, 212, 191, 0.08), transparent 65%),
-        radial-gradient(ellipse 60% 45% at 85% 90%, rgba(56, 189, 248, 0.07), transparent 65%),
-        linear-gradient(to right, rgba(143, 163, 181, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(143, 163, 181, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-      background-attachment: fixed;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.07), transparent 34%),
+        var(--bg);
+      color: var(--text);
     }
 
-    [dir="rtl"] body {
-      font-family: 'Cairo', 'Inter', sans-serif;
+    body {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-ar);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
 
-    /* Crisp fade-up transition */
-    .step-enter {
-      animation: stepIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    html[lang="en"] body {
+      font-family: var(--font-en);
     }
-    @keyframes stepIn {
+
+    button, [role="button"], .tap-target {
+      font-family: inherit;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    button:active, .tap-target:active {
+      transform: scale(0.98);
+      transition: transform 0.08s ease;
+    }
+
+    /* Top App Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 16, 22, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      display: grid;
+      place-items: center;
+      color: #062126;
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--mint);
+      background: var(--mint-soft);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .lang-toggle {
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .lang-toggle:hover {
+      background: var(--card-hover);
+      border-color: var(--mint);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--mint), var(--sky));
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Content Shell */
+    main#app {
+      flex: 1;
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 20px 16px 112px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-view {
+      animation: fadeUp 0.26s ease-out;
+    }
+
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Gentle shake feedback for Q4 max-2 limit */
-    .shake {
-      animation: shakeX 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-    }
-    @keyframes shakeX {
-      10%, 90% { transform: translate3d(-2px, 0, 0); }
-      20%, 80% { transform: translate3d(4px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-      40%, 60% { transform: translate3d(4px, 0, 0); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
     }
 
-    /* Layered slate interactive card */
-    .v-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    .shake {
+      animation: shake 0.32s ease;
     }
-    .v-card:hover {
-      background-color: var(--surface-elevated);
+
+    .q-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sky);
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-size: 1.32rem;
+      line-height: 1.48;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .q-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Upgraded Duotone Icon Badge */
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .icon-badge svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .badge-mint { background: linear-gradient(135deg, rgba(45,212,191,0.22), rgba(45,212,191,0.06)); color: var(--mint); border-color: rgba(45,212,191,0.28); }
+    .badge-sky { background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(56,189,248,0.06)); color: var(--sky); border-color: rgba(56,189,248,0.28); }
+    .badge-coral { background: linear-gradient(135deg, rgba(251,113,133,0.22), rgba(251,113,133,0.06)); color: var(--coral); border-color: rgba(251,113,133,0.28); }
+    .badge-amber { background: linear-gradient(135deg, rgba(245,158,11,0.22), rgba(245,158,11,0.06)); color: var(--amber); border-color: rgba(245,158,11,0.28); }
+    .badge-emerald { background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(16,185,129,0.06)); color: var(--emerald); border-color: rgba(16,185,129,0.28); }
+    .badge-violet { background: linear-gradient(135deg, rgba(167,139,250,0.22), rgba(167,139,250,0.06)); color: var(--violet); border-color: rgba(167,139,250,0.28); }
+
+    /* Landing / Host Picker */
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--mint-soft);
+      color: var(--mint);
+      border: 1px solid rgba(45, 212, 191, 0.25);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .host-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .host-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: start;
+      color: var(--text);
+      min-height: 68px;
+      transition: all 0.18s ease;
+    }
+
+    .host-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .host-card:hover {
+      background: var(--card-hover);
       border-color: var(--border-strong);
     }
-    .v-card:active {
-      transform: scale(0.99);
-    }
 
-    /* Section-specific selected states */
-    .v-card.sel-mint {
-      background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(16, 185, 129, 0.10));
+    .host-card.selected {
       border-color: var(--mint);
-      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.28), 0 8px 24px -10px rgba(45, 212, 191, 0.35);
-      color: #F0F6FC;
-    }
-    .v-card.sel-sky {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(45, 212, 191, 0.08));
-      border-color: var(--sky);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28), 0 8px 24px -10px rgba(56, 189, 248, 0.35);
-      color: #F0F6FC;
-    }
-    .v-card.sel-coral {
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.20), rgba(244, 63, 94, 0.09));
-      border-color: var(--coral);
-      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.28), 0 8px 24px -10px rgba(251, 113, 133, 0.35);
-      color: #F0F6FC;
-    }
-    .v-card.sel-amber {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(251, 191, 36, 0.08));
-      border-color: var(--amber);
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
-      color: #F0F6FC;
-    }
-    .v-card.sel-emerald {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(45, 212, 191, 0.12));
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.3), 0 10px 28px -12px rgba(16, 185, 129, 0.45);
-      color: #F0F6FC;
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.14), var(--card));
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.25), 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
-    /* Concept Reveal Hero Card Glow */
-    .concept-hero {
-      background: linear-gradient(160deg, #13222E 0%, #0F1A24 60%, #10242C 100%);
-      border: 1px solid rgba(45, 212, 191, 0.45);
-      box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.14),
-        0 24px 60px -20px rgba(45, 212, 191, 0.22),
-        0 12px 30px -15px rgba(56, 189, 248, 0.18);
+    .host-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
     }
 
-    /* Q1 Segmented timeline */
-    .seg-item {
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-    .seg-item.selected {
-      background: linear-gradient(135deg, #38BDF8, #2DD4BF);
-      color: #091016;
+    .host-name {
       font-weight: 700;
+      font-size: 0.96rem;
     }
 
-    /* Q3 Vertical Frequency Meter bars */
-    .meter-col {
-      transition: transform 0.14s ease;
-    }
-    .meter-bar {
-      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.16s ease;
-    }
-    .meter-col:hover .meter-bar {
-      transform: translateY(-2px);
+    /* Q1: Segmented Timeline */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
     }
 
-    /* Q5 Conviction Bar segments */
-    .conv-seg {
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
-    }
-    .conv-seg:hover {
-      transform: translateY(-2px);
+    .timeline-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 6px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+      transition: all 0.18s ease;
     }
 
-    /* Q6-Q10 Circular Node Scale */
-    .node-btn {
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-dim);
+      transition: all 0.18s ease;
     }
-    .node-btn:hover {
+
+    .timeline-btn.selected {
+      border-color: var(--sky);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.18), var(--card));
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.15);
+    }
+
+    .timeline-btn.selected .timeline-dot {
+      background: var(--sky);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px var(--sky);
+    }
+
+    /* Q2: 2x3 Visual Icon Cards */
+    .icon-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .visual-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 13px;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.38;
+      transition: all 0.18s ease;
+    }
+
+    .visual-card:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+
+    .visual-card.selected {
+      border-color: var(--mint);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.14), var(--card));
+      box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.2), 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .visual-card.selected .icon-badge {
       transform: scale(1.06);
+      box-shadow: 0 0 16px rgba(45, 212, 191, 0.28);
     }
-    .node-btn.current {
-      transform: scale(1.12);
+
+    /* Q3: Rising Frequency Meter */
+    .freq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .freq-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-align: start;
+      transition: all 0.18s ease;
+    }
+
+    .freq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .freq-bars span {
+      width: 6px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.22);
+      transition: background 0.18s ease;
+    }
+
+    .freq-bars span:nth-child(1) { height: 7px; }
+    .freq-bars span:nth-child(2) { height: 11px; }
+    .freq-bars span:nth-child(3) { height: 16px; }
+    .freq-bars span:nth-child(4) { height: 21px; }
+    .freq-bars span:nth-child(5) { height: 26px; }
+
+    .freq-card.selected {
+      border-color: var(--emerald);
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), var(--card));
+    }
+
+    .freq-card.selected .freq-bars span.active {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+
+    /* Q4: Pain Point Chips */
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--coral-soft);
+      color: var(--coral);
+      border: 1px solid rgba(251, 113, 133, 0.3);
+      margin-bottom: 14px;
+    }
+
+    .pain-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-align: center;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.38;
+      transition: all 0.18s ease;
+    }
+
+    .pain-card.selected {
+      border-color: var(--coral);
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.16), var(--card));
+      box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.22);
+    }
+
+    /* Concept Showcase Card (Unmistakably NOT a Question) */
+    .concept-hero {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.22), transparent 60%),
+        linear-gradient(180deg, #10242c 0%, #0d1720 100%);
+      border: 1.5px solid rgba(45, 212, 191, 0.38);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.38);
+    }
+
+    .concept-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.16);
+      color: var(--mint);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .concept-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .concept-desc {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .storyboard {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .story-step {
+      background: rgba(9, 16, 22, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 14px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .story-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .story-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .benefit-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .benefit-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    /* Q5: Conviction Bar */
+    .conviction-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .conviction-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-align: start;
+      transition: all 0.18s ease;
+    }
+
+    .conviction-pill {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .conviction-btn.selected[data-tone="1"] { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+    .conviction-btn.selected[data-tone="2"] { border-color: #f97316; background: rgba(249, 115, 22, 0.14); }
+    .conviction-btn.selected[data-tone="3"] { border-color: #f59e0b; background: rgba(245, 158, 11, 0.14); }
+    .conviction-btn.selected[data-tone="4"] { border-color: #38bdf8; background: rgba(56, 189, 248, 0.14); }
+    .conviction-btn.selected[data-tone="5"] { border-color: #10b981; background: rgba(16, 185, 129, 0.16); }
+
+    /* Q6-Q10: Connected Dot-Scale */
+    .attr-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .attr-text {
+      font-weight: 700;
+      font-size: 1.02rem;
+      line-height: 1.45;
+    }
+
+    .dot-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .dot-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      min-height: 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      transition: all 0.18s ease;
+    }
+
+    .dot-btn.selected {
+      border-color: var(--mint);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.22), var(--card));
+      color: var(--mint);
+      box-shadow: 0 0 18px rgba(45, 212, 191, 0.18);
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Q11: Pack Mockups */
+    .sku-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .sku-card {
+      position: relative;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+
+    .sku-card.selected {
+      border-color: var(--mint);
+      background: linear-gradient(180deg, rgba(45, 212, 191, 0.15), var(--card));
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.16);
+    }
+
+    .value-badge {
+      position: absolute;
+      top: -10px;
+      background: linear-gradient(90deg, var(--emerald), var(--mint));
+      color: #04221d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pack-box {
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #062126;
+      letter-spacing: 0.02em;
+    }
+
+    .pack-30 {
+      width: 64px;
+      height: 78px;
+      background: linear-gradient(145deg, #38bdf8, #0284c7);
+      box-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+    }
+
+    .pack-60 {
+      width: 78px;
+      height: 92px;
+      background: linear-gradient(145deg, #2dd4bf, #0d9488);
+      box-shadow: 0 8px 20px rgba(45, 212, 191, 0.28);
+    }
+
+    .sku-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sku-unit {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .quiet-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .quiet-btn {
+      background: var(--bg-elevated);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      min-height: 52px;
+      text-align: start;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+    }
+
+    .quiet-btn.selected {
+      border-color: var(--amber);
+      color: var(--text);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    /* Q12: VALS Cards */
+    .vals-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vals-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-align: start;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+      transition: all 0.18s ease;
+    }
+
+    .vals-card.selected {
+      border-color: var(--violet);
+      background: linear-gradient(90deg, rgba(167, 139, 250, 0.15), var(--card));
+    }
+
+    /* End Screen Thank You Card */
+    .thankyou-card {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.18), transparent 62%),
+        var(--card);
+      border: 1px solid rgba(45, 212, 191, 0.28);
+      border-radius: 22px;
+      padding: 32px 22px;
+      text-align: center;
+      margin-top: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .check-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--mint), var(--emerald));
+      color: #04221d;
+      box-shadow: 0 0 32px rgba(45, 212, 191, 0.35);
+    }
+
+    .thanks-host {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--mint);
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .thanks-quote {
+      font-size: 0.96rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-top: 8px;
+    }
+
+    /* Sticky Bottom Action Bar */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(9, 16, 22, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .nav-inner {
+      max-width: 580px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      min-height: 50px;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-back {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border-strong);
+      flex: 0 0 auto;
+      min-width: 96px;
+    }
+
+    .btn-next {
+      flex: 1;
+      background: linear-gradient(135deg, var(--mint), var(--sky));
+      color: #052028;
+      box-shadow: 0 6px 22px rgba(45, 212, 191, 0.25);
+    }
+
+    .btn-next:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen antialiased selection:bg-[#2DD4BF] selection:text-[#091016]">
-
-  <!-- Header -->
-  <header class="w-full max-w-2xl mx-auto px-5 pt-6 pb-4 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#2DD4BF] to-[#38BDF8] flex items-center justify-center shadow-[0_0_16px_rgba(45,212,191,0.3)]">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" rx="3" stroke="#091016" stroke-width="2"/>
-          <circle cx="8" cy="8" r="2.2" fill="#091016"/>
-        </svg>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Britt</span>
       </div>
-      <span class="font-bold tracking-[0.22em] text-sm uppercase text-[#F0F6FC]">BRITT</span>
+      <div class="topbar-right">
+        <span id="stepBadge" class="step-badge hidden"></span>
+        <button id="langToggle" class="lang-toggle" type="button">EN</button>
+      </div>
     </div>
-
-    <button id="langToggle" type="button"
-      class="px-4 py-1.5 rounded-full border border-[#26394A] bg-[#121C26] text-xs font-semibold tracking-wide text-[#F0F6FC] hover:border-[#2DD4BF] hover:text-[#2DD4BF] transition-colors">
-      مصري
-    </button>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
   </header>
 
-  <!-- Minimal Progress Bar (hidden on pre-launch, concept reveal, and thank you) -->
-  <div id="progressWrap" class="w-full max-w-2xl mx-auto px-5 hidden">
-    <div class="flex items-center justify-between text-[11px] uppercase tracking-widest mb-2">
-      <span id="progressLabel" class="font-semibold text-[#8FA3B5]">01 / 12</span>
-      <span id="progressPct" class="font-mono text-[#2DD4BF]">8%</span>
-    </div>
-    <div class="w-full h-1.5 rounded-full bg-[#182633] overflow-hidden border border-[#26394A]/60">
-      <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] via-[#2DD4BF] to-[#10B981] transition-all duration-300 ease-out" style="width: 0%"></div>
-    </div>
-  </div>
+  <main id="app"></main>
 
-  <!-- Main Workspace -->
-  <main id="app" class="flex-1 w-full max-w-2xl mx-auto px-5 py-7 flex flex-col justify-center"></main>
-
-  <!-- Subtle Footer -->
-  <footer class="w-full max-w-2xl mx-auto px-5 pb-6 pt-2 flex items-center justify-between text-[11px] text-[#8FA3B5] tracking-wide">
-    <span>Britt</span>
-    <span id="footerStepHint"></span>
+  <footer id="navBar" class="nav-bar hidden">
+    <div class="nav-inner">
+      <button id="backBtn" class="btn btn-back" type="button"></button>
+      <button id="nextBtn" class="btn btn-next" type="button"></button>
+    </div>
   </footer>
 
   <script>
     // =========================================================================
-    // CONFIG: Paste your Google Apps Script Web App URL here for live rows.
-    // Leave empty ("") to log silently to console.log.
+    // CONFIG — PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL BELOW
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgeEqFBG-axDI0EjcBovXmlG-mmNTokvEWvWYhZtnCt9djGbhuDalBQszyGkZJHnhDqg/exec";
 
     // =========================================================================
-    // SEMANTIC COLOR SCALES
-    // =========================================================================
-    const SCALE_COLORS = {
-      1: { hex: "#FB7185", bg: "rgba(251, 113, 133, 0.22)", border: "#FB7185", ink: "#091016" }, // Rose / Negative
-      2: { hex: "#F97316", bg: "rgba(249, 115, 22, 0.22)", border: "#F97316", ink: "#091016" },  // Coral-Orange
-      3: { hex: "#F59E0B", bg: "rgba(245, 158, 11, 0.22)", border: "#F59E0B", ink: "#091016" },  // Warm Amber / Neutral
-      4: { hex: "#38BDF8", bg: "rgba(56, 189, 248, 0.22)", border: "#38BDF8", ink: "#091016" },  // Ice Sky Blue
-      5: { hex: "#10B981", bg: "rgba(16, 185, 129, 0.24)", border: "#2DD4BF", ink: "#091016" }   // Emerald / Mint
-    };
-
-    const METER_COLORS = {
-      1: { grad: "linear-gradient(180deg, #64748B, #475569)", border: "#94A3B8", glow: "rgba(148,163,184,0.22)" },
-      2: { grad: "linear-gradient(180deg, #38BDF8, #0284C7)", border: "#38BDF8", glow: "rgba(56,189,248,0.28)" },
-      3: { grad: "linear-gradient(180deg, #22D3EE, #0891B2)", border: "#22D3EE", glow: "rgba(34,211,238,0.30)" },
-      4: { grad: "linear-gradient(180deg, #2DD4BF, #0D9488)", border: "#2DD4BF", glow: "rgba(45,212,191,0.34)" },
-      5: { grad: "linear-gradient(180deg, #34D399, #059669)", border: "#10B981", glow: "rgba(16,185,129,0.40)" }
-    };
-
-    // =========================================================================
-    // MINIMALIST INLINE SVG ICONS (No Emojis)
-    // =========================================================================
-    const ICONS = {
-      // Q2 Occupations
-      student: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
-      office: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
-      field: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-      business: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>`,
-      notWorking: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
-      other: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>`,
-
-      // Q4 Pain Points
-      bottle: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v4l3 4v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V10l3-4V2z"/><path d="M9 6h6"/></svg>`,
-      leak: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
-      sink: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h18"/><path d="M5 13c0 4 3 7 7 7s7-3 7-7"/><path d="M12 3v6"/><path d="M9 5h6"/></svg>`,
-      priceTag: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></svg>`,
-      flame: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 4-1 5-1 8a3 3 0 0 0 6 0c0-2-1-4-1-4 3 2 4 5 4 8a8 8 0 1 1-16 0c0-4 3-8 8-12z"/></svg>`,
-      clock: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>`,
-      checkCircle: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>`,
-      slashCircle: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>`,
-
-      // Concept Storyboard Medallions
-      crush: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9.5"/><path d="M13 10l3 5-2 3 4 5"/></svg>`,
-      sip: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l6.5 8.5a8.5 8.5 0 1 1-13 0L16 5z"/></svg>`,
-      swish: `<svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="9"/><path d="M16 11v5l3.5 2"/><path d="M25 7l2-2"/><path d="M27 12h2"/></svg>`,
-
-      // Q6-Q10 Attributes
-      pocket: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v8a8 8 0 0 1-16 0V5z"/><path d="M4 9h16"/></svg>`,
-      bolt: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-      feather: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>`,
-      coin: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.2-1.5M9 14.5a3 3 0 0 0 5.2 1.5M12 6v12"/></svg>`,
-      pin: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-
-      // Q12 VALS Geometric Emblems
-      target: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>`,
-      spark: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12 2 14.8 9.2 22 12 14.8 14.8 12 22 9.2 14.8 2 12 9.2 9.2 12 2"/></svg>`,
-      shield: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.8-8 10-4.6-1.2-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>`,
-      minimalCircle: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>`
-    };
-
-    // =========================================================================
-    // HOSTS DATA (Warm messages only, zero job titles/personas)
-    // =========================================================================
-    const HOSTS = [
-      {
-        id: "Mahmoud",
-        name: { en: "Mahmoud", ar: "محمود" },
-        accent: "#38BDF8",
-        message: {
-          en: "Thank you for taking two minutes to share your honest view. Every real answer helps us build something genuinely better.",
-          ar: "شكراً إنك أخدت دقيقتين وشاركتنا رأيك بصراحة. كل إجابة حقيقية بتساعدنا نطلع بحاجة أحسن فعلاً."
-        }
-      },
-      {
-        id: "Ahmed Sobhy",
-        name: { en: "Ahmed Sobhy", ar: "أحمد صبحي" },
-        accent: "#F59E0B",
-        message: {
-          en: "Appreciate you going through this with us. Your feedback shapes the details that actually matter.",
-          ar: "مقدرين جداً وقتك ومشاركتك. رأيك بيساعدنا نظبط التفاصيل اللي بتفرق فعلاً."
-        }
-      },
-      {
-        id: "Marwa",
-        name: { en: "Marwa", ar: "مروة" },
-        accent: "#FB7185",
-        message: {
-          en: "Thank you so much for your time and thoughtful answers. It truly means a lot to our team.",
-          ar: "شكراً جداً على وقتك وإجاباتك. مشاركتك فارقة معانا فعلاً."
-        }
-      },
-      {
-        id: "Ahmed Saad",
-        name: { en: "Ahmed Saad", ar: "أحمد سعد" },
-        accent: "#10B981",
-        message: {
-          en: "Thank you for completing every question carefully. Your input keeps us sharp and grounded.",
-          ar: "شكراً إنك كملت كل الأسئلة باهتمام. رأيك بيخلينا واقعيين وأدق في قراراتنا."
-        }
-      },
-      {
-        id: "Shadi",
-        name: { en: "Shadi", ar: "شادي" },
-        accent: "#2DD4BF",
-        message: {
-          en: "Big thanks for jumping in and finishing this. Always great hearing directly from real people.",
-          ar: "شكراً جداً على مشاركتك وإنك كملت للنهاية. دايماً بنفرح لما نسمع رأي الناس الحقيقي."
-        }
-      }
-    ];
-
-    // =========================================================================
-    // SURVEY STEPS (Exact bilingual copy)
-    // =========================================================================
-    const STEPS = [
-      { id: "HOST", type: "host" },
-      {
-        id: "Q1",
-        type: "ageTimeline",
-        section: { en: "Profile", ar: "عنك" },
-        tag: { en: "Q01 / 12", ar: "س01 / 12" },
-        question: { en: "How old are you?", ar: "عندك كام سنة؟" },
-        options: [
-          { value: "Under 18", en: "Under 18", ar: "أقل من 18" },
-          { value: "18–24", en: "18–24", ar: "18–24" },
-          { value: "25–34", en: "25–34", ar: "25–34" },
-          { value: "35–44", en: "35–44", ar: "35–44" },
-          { value: "45 or older", en: "45+", ar: "45+" }
-        ]
-      },
-      {
-        id: "Q2",
-        type: "iconGrid",
-        section: { en: "Profile", ar: "عنك" },
-        tag: { en: "Q02 / 12", ar: "س02 / 12" },
-        question: {
-          en: "Which of these best describes what you do?",
-          ar: "أنهي حاجة من دول بتوصف شغلك أو وضعك الحالي؟"
-        },
-        options: [
-          { value: "Student", icon: "student", en: "Student", ar: "طالب/ة" },
-          { value: "Office job", icon: "office", en: "Office job", ar: "شغل مكتب" },
-          {
-            value: "Field / sales job",
-            icon: "field",
-            en: "Field / sales job (I'm out and moving around a lot)",
-            ar: "شغل ميداني أو مبيعات (بتحرك كتير بره)"
-          },
-          {
-            value: "Own business / freelance",
-            icon: "business",
-            en: "I run my own business / freelance",
-            ar: "عندي بيزنس خاص / فري لانس"
-          },
-          {
-            value: "Not working at the moment",
-            icon: "notWorking",
-            en: "Not working at the moment",
-            ar: "مش بشتغل حاليًا"
-          },
-          { value: "Other", icon: "other", en: "Other", ar: "حاجة تانية" }
-        ]
-      },
-      {
-        id: "Q3",
-        type: "freqMeter",
-        section: { en: "Behavior", ar: "استخدامك" },
-        tag: { en: "Q03 / 12", ar: "س03 / 12" },
-        question: {
-          en: "In the past month, how often did you use something to freshen your breath while you were out of the house? (gum, mints, mouth spray, or mouthwash)",
-          ar: "في آخر شهر، كنت بتستخدم حاجة لرائحة الفم وإنت بره البيت كم مرة؟ (لبان، نعناع، سبراي للفم، أو غسول)"
-        },
-        options: [
-          { value: "Never", level: 1, en: "Never", ar: "مابستخدمش خالص" },
-          { value: "Once a week or less", level: 2, en: "Once a week or less", ar: "مرة في الأسبوع أو أقل" },
-          { value: "A few times a week", level: 3, en: "A few times a week", ar: "كام مرة في الأسبوع" },
-          { value: "About once a day", level: 4, en: "About once a day", ar: "تقريبًا مرة في اليوم" },
-          { value: "More than once a day", level: 5, en: "More than once a day", ar: "أكتر من مرة في اليوم" }
-        ]
-      },
-      {
-        id: "Q4",
-        type: "problemGrid",
-        max: 2,
-        section: { en: "Pain Points", ar: "المشاكل الحالية" },
-        tag: { en: "Q04 / 12", ar: "س04 / 12" },
-        question: {
-          en: "What bothers you most about regular liquid mouthwash? (choose up to 2)",
-          ar: "إيه أكتر حاجة بتضايقك في غسول | المضمضة العادية؟ (اختار لحد اختيارين)"
-        },
-        options: [
-          { value: "The bottle is too big to carry around", icon: "bottle", en: "The bottle is too big to carry around", ar: "الإزازة كبيرة ومش سهل أشيلها معايا" },
-          { value: "It can leak in my bag", icon: "leak", en: "It can leak in my bag", ar: "ممكن تدلق في الشنطة" },
-          { value: "I need a sink or bathroom to use it", icon: "sink", en: "I need a sink or bathroom to use it", ar: "لازم حوض أو حمام عشان أستخدمه" },
-          { value: "It's expensive", icon: "priceTag", en: "It's expensive", ar: "سعره غالي" },
-          { value: "The taste is too strong / it burns", icon: "flame", en: "The taste is too strong / it burns", ar: "طعمه قوي/ بيلسع" },
-          { value: "The fresh feeling doesn't last", icon: "clock", en: "The fresh feeling doesn't last", ar: "الإحساس بالانتعاش مش بيطوّل" },
-          { value: "Nothing really bothers me", icon: "checkCircle", en: "Nothing really bothers me", ar: "مفيش حاجة بتضايقني" },
-          { value: "I don't use liquid mouthwash", icon: "slashCircle", en: "I don't use liquid mouthwash", ar: "مابستخدمش غسول سائل" }
-        ]
-      },
-      { id: "CONCEPT", type: "concept" },
-      {
-        id: "Q5",
-        type: "convictionBar",
-        section: { en: "Purchase Intent", ar: "نية الشراء" },
-        tag: { en: "Q05 / 12", ar: "س05 / 12" },
-        question: {
-          en: "If Britt were available where you usually shop, how likely are you to buy it?",
-          ar: "لو Britt ده موجود في الأماكن اللي بتشتري منها عادةً، تفتكر هتشتريه؟"
-        },
-        options: [
-          { value: 1, en: "Definitely would not buy", ar: "أكيد مش هشتريه" },
-          { value: 2, en: "Probably would not buy", ar: "غالبًا مش هشتريه" },
-          { value: 3, en: "Not sure", ar: "مش متأكد" },
-          { value: 4, en: "Probably would buy", ar: "غالبًا هشتريه" },
-          { value: 5, en: "Definitely would buy", ar: "أكيد هشتريه" }
-        ]
-      },
-      {
-        id: "Q6",
-        type: "nodeScale",
-        icon: "pocket",
-        section: { en: "Importance", ar: "درجة الأهمية" },
-        tag: { en: "Q06 / 12", ar: "س06 / 12" },
-        question: { en: "Easy to carry in a pocket or bag", ar: "سهل أشيله في جيبي أو شنطتي" }
-      },
-      {
-        id: "Q7",
-        type: "nodeScale",
-        icon: "bolt",
-        section: { en: "Importance", ar: "درجة الأهمية" },
-        tag: { en: "Q07 / 12", ar: "س07 / 12" },
-        question: { en: "Works fast – fresh breath in under a minute", ar: "بيشتغل بسرعة – نَفَسك يبقى حلو في أقل من دقيقة" }
-      },
-      {
-        id: "Q8",
-        type: "nodeScale",
-        icon: "feather",
-        section: { en: "Importance", ar: "درجة الأهمية" },
-        tag: { en: "Q08 / 12", ar: "س08 / 12" },
-        question: { en: "Gentle on the mouth – no alcohol burn", ar: "خفيف على الفم – من غير لسعة الكحول" }
-      },
-      {
-        id: "Q9",
-        type: "nodeScale",
-        icon: "coin",
-        section: { en: "Importance", ar: "درجة الأهمية" },
-        tag: { en: "Q09 / 12", ar: "س09 / 12" },
-        question: { en: "Low cost each time I use it", ar: "تكلفته قليلة في كل مرة أستخدمه" }
-      },
-      {
-        id: "Q10",
-        type: "nodeScale",
-        icon: "pin",
-        section: { en: "Importance", ar: "درجة الأهمية" },
-        tag: { en: "Q10 / 12", ar: "س10 / 12" },
-        question: { en: "I can use it anywhere, without a sink or a cup", ar: "أقدر أستخدمه في أي مكان من غير حوض أو كوباية" }
-      },
-      {
-        id: "Q11",
-        type: "skuMockup",
-        section: { en: "Pricing", ar: "السعر والعبوة" },
-        tag: { en: "Q11 / 12", ar: "س11 / 12" },
-        question: {
-          en: "If you decided to buy it, which pack would you choose?",
-          ar: "لو قررت تشتريه، هتختار أنهي علبة؟"
-        },
-        packs: [
-          {
-            value: "30 tablets for 75 EGP",
-            count: "30",
-            price: { en: "75 EGP", ar: "75 جنيه" },
-            title: { en: "30 tablets for 75 EGP", ar: "علبة 30 قرص بـ 75 جنيه" },
-            sub: { en: "2.50 EGP / use", ar: "2.50 جنيه / استخدام" },
-            badge: null,
-            dots: 6,
-            tone: "sky"
-          },
-          {
-            value: "60 tablets for 135 EGP",
-            count: "60",
-            price: { en: "135 EGP", ar: "135 جنيه" },
-            title: { en: "60 tablets for 135 EGP", ar: "علبة 60 قرص بـ 135 جنيه" },
-            sub: { en: "2.25 EGP / use", ar: "2.25 جنيه / استخدام" },
-            badge: { en: "Best Value", ar: "أفضل قيمة" },
-            dots: 12,
-            tone: "emerald"
-          }
-        ],
-        neither: [
-          {
-            value: "Neither – the price is too high for me",
-            en: "Neither – the price is too high for me",
-            ar: "ولا واحدة – السعر غالي عليّا"
-          },
-          {
-            value: "Neither – I wouldn't buy this product",
-            en: "Neither – I wouldn't buy this product",
-            ar: "ولا واحدة – مش هشتري المنتج ده أصلًا"
-          }
-        ]
-      },
-      {
-        id: "Q12",
-        type: "valsGrid",
-        section: { en: "Lifestyle", ar: "أسلوب حياتك" },
-        tag: { en: "Q12 / 12", ar: "س12 / 12" },
-        question: {
-          en: "Which of these sounds most like you?",
-          ar: "أنهي جملة من دول شبهك أكتر؟"
-        },
-        options: [
-          {
-            value: "Focused / practical / saves time",
-            icon: "target",
-            accent: "#38BDF8",
-            selClass: "sel-sky",
-            en: "I'm focused on my work and goals, and I buy what's practical and saves time",
-            ar: "أنا مركز في شغلي وأهدافي، وبشتري الحاجة العملية اللي بتوفر وقتي"
-          },
-          {
-            value: "Trendsetter / early adopter",
-            icon: "spark",
-            accent: "#2DD4BF",
-            selClass: "sel-mint",
-            en: "I like trying new things and trends before most people",
-            ar: "بحب أجرب الحاجات والتريندات الجديدة قبل معظم الناس"
-          },
-          {
-            value: "Trusted brands / value for money",
-            icon: "shield",
-            accent: "#F59E0B",
-            selClass: "sel-amber",
-            en: "I stick to brands I know and trust, and I care about value for money",
-            ar: "بفضّل الماركات اللي أعرفها وواثق فيها، ويهمني آخد قيمة قصاد فلوسي"
-          },
-          {
-            value: "None of these",
-            icon: "minimalCircle",
-            accent: "#8FA3B5",
-            selClass: "sel-coral",
-            en: "None of these really describes me",
-            ar: "ولا واحدة فيهم بتوصفني"
-          }
-        ]
-      },
-      { id: "THANKS", type: "thanks" }
-    ];
-
-    // =========================================================================
-    // STATE & TELEMETRY
+    // STATE & TELEMETRY (Egyptian Arabic default)
     // =========================================================================
     const state = {
       lang: "ar",
@@ -585,90 +973,636 @@
       submitting: false
     };
 
-    const app = document.getElementById("app");
-    const langToggle = document.getElementById("langToggle");
-    const progressWrap = document.getElementById("progressWrap");
-    const progressLabel = document.getElementById("progressLabel");
-    const progressPct = document.getElementById("progressPct");
-    const progressBar = document.getElementById("progressBar");
-    const footerStepHint = document.getElementById("footerStepHint");
+    // =========================================================================
+    // DUOTONE LAYERED SVG ICONS
+    // =========================================================================
+    const ICONS = {
+      student: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M22 8v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      office: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M9 9h2M13 9h2M9 13h2M13 13h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 20v-3h4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      field: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.8 7-11a7 7 0 10-14 0c0 5.2 7 11 7 11z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>`,
+      business: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="13" rx="3" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" stroke="currentColor" stroke-width="1.8"/><path d="M3 12.5h18" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      pause: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M10 9v6M14 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      more: `<svg viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor" fill-opacity="0.7"/><circle cx="18" cy="12" r="2" fill="currentColor" fill-opacity="0.45"/></svg>`,
+      bottle: `<svg viewBox="0 0 24 24" fill="none"><rect x="8" y="6" width="8" height="15" rx="3" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M10 6V3h4v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 12h8" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      leak: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3s6 6.8 6 11a6 6 0 11-12 0c0-4.2 6-11 6-11z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14.5a2.5 2.5 0 002.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      sink: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16v2a6 6 0 01-6 6h-4a6 6 0 01-6-6v-2z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8"/><path d="M8 12V7a3 3 0 016 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M14 10v0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      price: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.5 7.5c0-1.7-2-2.8-4.5-2.8s-4.5 1.1-4.5 2.8 1.7 2.6 4.5 3.2 4.5 1.5 4.5 3.3-2 2.8-4.5 2.8-4.5-1.1-4.5-2.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="9.5" fill="currentColor" fill-opacity="0.12"/></svg>`,
+      flame: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3c1.5 3.5 5 5.6 5 10a5 5 0 11-10 0c0-2.5 1.2-4.6 2.7-6.2.3 1.4 1.1 2.2 1.8 2.2 1.2 0 .9-3.6.5-6z" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      check: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12.2l2.3 2.3 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      xcircle: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+      crush: `<svg viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" rx="4" transform="rotate(15 12 12)" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h3M18 12h3M12 3v3M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      sip: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 5h10l-1.5 14a2 2 0 01-2 1.8h-3a2 2 0 01-2-1.8L7 5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11c2-1 6 1 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      swish: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0113.7-5.6L20 8.5M20 12a8 8 0 01-13.7 5.6L4 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity="0.24"/></svg>`,
+      pocket: `<svg viewBox="0 0 24 24" fill="none"><path d="M5 5h14v9a6 6 0 01-6 6h-2a6 6 0 01-6-6V5z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 9h14" stroke="currentColor" stroke-width="1.8"/></svg>`,
+      bolt: `<svg viewBox="0 0 24 24" fill="none"><path d="M13 2L4.5 13H11l-1 9 9.5-11H13V2z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      feather: `<svg viewBox="0 0 24 24" fill="none"><path d="M20 4c-6.5 0-12 5.5-12 12v4h4c6.5 0 12-5.5 12-12 0-1.5-.3-2.9-.8-4z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20l10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      target: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>`,
+      spark: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z" fill="currentColor" fill-opacity="0.26" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
+      shield: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7.5 3.2v5.6c0 4.6-3.1 8-7.5 9.2-4.4-1.2-7.5-4.6-7.5-9.2V6.2L12 3z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      compass: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2.2 5-4.8 2.2 2.2-5 4.8-2.2z" fill="currentColor"/></svg>`
+    };
 
-    function getDeviceType() {
-      const w = window.innerWidth;
-      if (w < 640) return "Mobile";
-      if (w < 1024) return "Tablet";
-      return "Desktop";
+    // =========================================================================
+    // HOSTS (Zero-bias attribution + warm end-screen message)
+    // =========================================================================
+    const HOSTS = [
+      {
+        id: "Mahmoud",
+        name: { ar: "محمود", en: "Mahmoud" },
+        initial: "M",
+        cls: "badge-mint",
+        msg: {
+          ar: "شكراً جداً لوقتك ورأيك الصريح — مساهمتك دي فرقت معانا فعلاً في إننا نبني فكرة قريبة من الناس بجد.",
+          en: "Thank you so much for your time and honest input — it genuinely helps us build something people actually want."
+        }
+      },
+      {
+        id: "Ahmed Sobhy",
+        name: { ar: "أحمد صبحي", en: "Ahmed Sobhy" },
+        initial: "A",
+        cls: "badge-sky",
+        msg: {
+          ar: "تسلم إيدك إنك شاركت معانا — كل تفصيلة قلتها بتساعدنا نطلع بنتيجة مظبوطة ومختلفة.",
+          en: "Appreciate you taking a moment to jump in — every detail you shared helps us shape this the right way."
+        }
+      },
+      {
+        id: "Marwa",
+        name: { ar: "مروة", en: "Marwa" },
+        initial: "M",
+        cls: "badge-violet",
+        msg: {
+          ar: "ممتنين جداً لمشاركتك ووقتك الجميل — رأيك واضح ومهم أوي بالنسبالنا، شكراً ليك!",
+          en: "Truly grateful for your time and thoughtful answers — your perspective means a lot to us!"
+        }
+      },
+      {
+        id: "Ahmed Saad",
+        name: { ar: "أحمد سعد", en: "Ahmed Saad" },
+        initial: "S",
+        cls: "badge-amber",
+        msg: {
+          ar: "شكراً على وقتك والتزامك بالاستبيان لآخر سؤال — إجاباتك إضافة حقيقية للمشروع.",
+          en: "Thank you for sticking with us through every question — your answers add real value to our project."
+        }
+      },
+      {
+        id: "Shadi",
+        name: { ar: "شادي", en: "Shadi" },
+        initial: "Sh",
+        cls: "badge-emerald",
+        msg: {
+          ar: "منور الدنيا يا بطل! شكراً إنك خصصت دقيقتين من يومك وشاركتنا رأيك بكل صراحة.",
+          en: "Really appreciate you carving out two minutes of your day to share your honest take with us!"
+        }
+      }
+    ];
+
+    // =========================================================================
+    // SURVEY STEPS (Q1–Q12 + Concept Reveal)
+    // =========================================================================
+    const STEPS = [
+      { id: "intro", type: "intro" },
+      {
+        id: "Q1",
+        type: "timeline",
+        eyebrow: { ar: "01 • تعارف سريع", en: "01 • Quick Intro" },
+        title: { ar: "عندك كام سنة؟", en: "How old are you?" },
+        sub: { ar: "اختار الفئة العمرية الأقرب ليك.", en: "Pick your age group." },
+        options: [
+          { value: "Under 18", ar: "أقل من 18", en: "< 18" },
+          { value: "18-24", ar: "18–24", en: "18–24" },
+          { value: "25-34", ar: "25–34", en: "25–34" },
+          { value: "35-44", ar: "35–44", en: "35–44" },
+          { value: "45+", ar: "45 أو أكتر", en: "45+" }
+        ]
+      },
+      {
+        id: "Q2",
+        type: "icon-grid",
+        eyebrow: { ar: "02 • يومك عامل إزاي", en: "02 • Daily Routine" },
+        title: { ar: "أنهي حاجة من دول بتوصف شغلك أو وضعك الحالي؟", en: "Which of these best describes what you do?" },
+        sub: { ar: "اختار الإجابة الأنسب ليك دلوقتي.", en: "Select the option that fits best." },
+        options: [
+          { value: "Student", icon: "student", cls: "badge-sky", ar: "طالب / طالبة", en: "Student" },
+          { value: "Office job", icon: "office", cls: "badge-mint", ar: "شغل مكتب", en: "Office job" },
+          { value: "Field / sales job", icon: "field", cls: "badge-amber", ar: "شغل ميداني / مبيعات", en: "Field / sales job" },
+          { value: "Own business / freelance", icon: "business", cls: "badge-violet", ar: "بيزنس خاص / فري لانس", en: "Business / freelance" },
+          { value: "Not working", icon: "pause", cls: "badge-coral", ar: "مش بشتغل حالياً", en: "Not working" },
+          { value: "Other", icon: "more", cls: "badge-emerald", ar: "حاجة تانية", en: "Other" }
+        ]
+      },
+      {
+        id: "Q3",
+        type: "freq",
+        eyebrow: { ar: "03 • عاداتك الحالية", en: "03 • Current Habit" },
+        title: { ar: "في آخر شهر، كنت بتستخدم حاجة لرائحة الفم وإنت بره البيت كم مرة؟", en: "In the past month, how often did you freshen your breath while out?" },
+        sub: { ar: "زي لبان، نعناع، سبراي للفم، أو غسول.", en: "Gum, mints, mouth spray, or mouthwash." },
+        options: [
+          { value: "Never", level: 1, ar: "مابستخدمش خالص", en: "Never" },
+          { value: "Once a week or less", level: 2, ar: "مرة في الأسبوع أو أقل", en: "Once a week or less" },
+          { value: "A few times a week", level: 3, ar: "كام مرة في الأسبوع", en: "A few times a week" },
+          { value: "About once a day", level: 4, ar: "تقريباً مرة في اليوم", en: "About once a day" },
+          { value: "More than once a day", level: 5, ar: "أكتر من مرة في اليوم", en: "More than once a day" }
+        ]
+      },
+      {
+        id: "Q4",
+        type: "pain",
+        maxSelect: 2,
+        eyebrow: { ar: "04 • اللي بيضايقك", en: "04 • Pain Points" },
+        title: { ar: "إيه أكتر حاجة بتضايقك في غسول / المضمضة العادية؟", en: "What bothers you most about regular liquid mouthwash?" },
+        sub: { ar: "اختار لحد اختيارين بالكتير.", en: "Choose up to 2 options." },
+        options: [
+          { value: "Bottle too big", icon: "bottle", cls: "badge-coral", ar: "الإزازة كبيرة وصعب أشيلها", en: "Bottle too big to carry" },
+          { value: "Can leak", icon: "leak", cls: "badge-sky", ar: "ممكن تدلق في الشنطة", en: "Can leak in my bag" },
+          { value: "Need sink", icon: "sink", cls: "badge-amber", ar: "لازم حوض أو حمام", en: "Need a sink or bathroom" },
+          { value: "Expensive", icon: "price", cls: "badge-violet", ar: "سعره غالي", en: "It's expensive" },
+          { value: "Too strong / burns", icon: "flame", cls: "badge-coral", ar: "طعمه قوي / بيلسع", en: "Too strong / burns" },
+          { value: "Doesn't last", icon: "clock", cls: "badge-amber", ar: "الانتعاش مش بيطوّل", en: "Freshness doesn't last" },
+          { value: "Nothing bothers me", icon: "check", cls: "badge-emerald", ar: "مفيش حاجة بتضايقني", en: "Nothing bothers me" },
+          { value: "Don't use liquid", icon: "xcircle", cls: "badge-mint", ar: "مابستخدمش غسول سائل", en: "Don't use liquid mouthwash" }
+        ]
+      },
+      { id: "concept", type: "concept" },
+      {
+        id: "Q5",
+        type: "conviction",
+        eyebrow: { ar: "05 • قرار الشراء", en: "05 • Purchase Intent" },
+        title: { ar: "لو Britt موجود في الأماكن اللي بتشتري منها عادةً، تفتكر هتشتريه؟", en: "If Britt were available where you usually shop, how likely are you to buy it?" },
+        sub: { ar: "اختار أقرب إجابة لإحساسك الأولي.", en: "Pick your honest gut reaction." },
+        options: [
+          { value: "Definitely would not buy", tone: 1, color: "#ef4444", ar: "أكيد مش هشتريه", en: "Definitely would not buy" },
+          { value: "Probably would not buy", tone: 2, color: "#f97316", ar: "غالباً مش هشتريه", en: "Probably would not buy" },
+          { value: "Not sure", tone: 3, color: "#f59e0b", ar: "مش متأكد", en: "Not sure" },
+          { value: "Probably would buy", tone: 4, color: "#38bdf8", ar: "غالباً هشتريه", en: "Probably would buy" },
+          { value: "Definitely would buy", tone: 5, color: "#10b981", ar: "أكيد هشتريه", en: "Definitely would buy" }
+        ]
+      },
+      {
+        id: "Q6",
+        type: "scale",
+        icon: "pocket",
+        cls: "badge-sky",
+        eyebrow: { ar: "06 • الأهمية (1 من 5)", en: "06 • Importance (1 of 5)" },
+        title: { ar: "لما بتختار منتج لرائحة الفم، الميزة دي مهمة بالنسبالك قد إيه؟", en: "When choosing a breath-freshening product, how important is this?" },
+        attr: { ar: "سهل أشيله في جيبي أو شنطتي", en: "Easy to carry in a pocket or bag" }
+      },
+      {
+        id: "Q7",
+        type: "scale",
+        icon: "bolt",
+        cls: "badge-amber",
+        eyebrow: { ar: "07 • الأهمية (2 من 5)", en: "07 • Importance (2 of 5)" },
+        title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
+        attr: { ar: "بيشتغل بسرعة — نَفَسك يبقى حلو في أقل من دقيقة", en: "Works fast — fresh breath in under a minute" }
+      },
+      {
+        id: "Q8",
+        type: "scale",
+        icon: "feather",
+        cls: "badge-mint",
+        eyebrow: { ar: "08 • الأهمية (3 من 5)", en: "08 • Importance (3 of 5)" },
+        title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
+        attr: { ar: "خفيف على الفم — من غير لسعة الكحول", en: "Gentle on the mouth — no alcohol burn" }
+      },
+      {
+        id: "Q9",
+        type: "scale",
+        icon: "price",
+        cls: "badge-emerald",
+        eyebrow: { ar: "09 • الأهمية (4 من 5)", en: "09 • Importance (4 of 5)" },
+        title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
+        attr: { ar: "تكلفته قليلة في كل مرة أستخدمه", en: "Low cost each time I use it" }
+      },
+      {
+        id: "Q10",
+        type: "scale",
+        icon: "sink",
+        cls: "badge-violet",
+        eyebrow: { ar: "10 • الأهمية (5 من 5)", en: "10 • Importance (5 of 5)" },
+        title: { ar: "الميزة دي مهمة بالنسبالك قد إيه؟", en: "How important is this feature to you?" },
+        attr: { ar: "أقدر أستخدمه في أي مكان من غير حوض أو كوباية", en: "Can use it anywhere, without a sink or cup" }
+      },
+      {
+        id: "Q11",
+        type: "sku",
+        eyebrow: { ar: "11 • اختيار العبوة والسعر", en: "11 • Pack & Price" },
+        title: { ar: "لو قررت تشتري Britt، هتختار أنهي علبة؟", en: "If you decided to buy Britt, which pack would you choose?" },
+        sub: { ar: "قارن بين الحجمين وسعر الاستخدام الواحد.", en: "Compare pack sizes and cost per use." }
+      },
+      {
+        id: "Q12",
+        type: "vals",
+        eyebrow: { ar: "12 • آخر سؤال", en: "12 • Final Question" },
+        title: { ar: "أنهي جملة من دول شبهك أكتر؟", en: "Which of these sounds most like you?" },
+        sub: { ar: "اختار العبارة الأقرب لأسلوبك في الاختيار.", en: "Pick the statement closest to you." },
+        options: [
+          { value: "Practical & goal-focused", icon: "target", cls: "badge-sky", ar: "أنا مركز في شغلي وأهدافي، وبشتري الحاجة العملية اللي بتوفر وقتي", en: "I'm focused on my work and goals, and I buy what's practical and saves time" },
+          { value: "Early adopter / trend", icon: "spark", cls: "badge-mint", ar: "بحب أجرب الحاجات والتريندات الجديدة قبل معظم الناس", en: "I like trying new things and trends before most people" },
+          { value: "Trust & value", icon: "shield", cls: "badge-amber", ar: "بفضّل الماركات اللي أعرفها وواثق فيها، ويهمني آخد قيمة قصاد فلوسي", en: "I stick to brands I know and trust, and I care about value for money" },
+          { value: "None", icon: "compass", cls: "badge-violet", ar: "ولا واحدة فيهم بتوصفني", en: "None of these really describes me" }
+        ]
+      },
+      { id: "done", type: "done" }
+    ];
+
+    const appEl = document.getElementById("app");
+    const navBar = document.getElementById("navBar");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const langToggle = document.getElementById("langToggle");
+    const progressFill = document.getElementById("progressFill");
+    const stepBadge = document.getElementById("stepBadge");
+
+    function t(obj) {
+      return obj ? (obj[state.lang] ?? obj.ar ?? "") : "";
     }
 
-    function recordTime() {
+    function recordStepTime() {
       const step = STEPS[state.stepIndex];
       if (!step || !state.stepStartTime) return;
-      if (step.id.startsWith("Q") || step.id === "CONCEPT") {
-        const ms = Date.now() - state.stepStartTime;
-        state.time_per_question_ms[step.id] = (state.time_per_question_ms[step.id] || 0) + ms;
+      if (step.id.startsWith("Q") || step.id === "concept") {
+        const elapsed = Date.now() - state.stepStartTime;
+        state.time_per_question_ms[step.id] = (state.time_per_question_ms[step.id] || 0) + elapsed;
       }
-    }
-
-    function goToStep(idx) {
-      recordTime();
-      state.stepIndex = idx;
       state.stepStartTime = Date.now();
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Bilingual EN / AR instant toggle
-    langToggle.addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "ar" : "en";
-      const isAr = state.lang === "ar";
-      document.documentElement.lang = isAr ? "ar" : "en";
-      document.documentElement.dir = isAr ? "rtl" : "ltr";
-      langToggle.textContent = isAr ? "EN" : "مصري";
-      render();
-    });
+    function isStepComplete(step) {
+      if (step.type === "intro") return Boolean(state.selected_host);
+      if (step.type === "concept") return true;
+      if (step.type === "pain") {
+        const arr = state.answers[step.id] || [];
+        return arr.length > 0;
+      }
+      return Boolean(state.answers[step.id]);
+    }
 
-    function updateProgress() {
+    function getQuestionNumber(stepId) {
+      if (!stepId.startsWith("Q")) return null;
+      return parseInt(stepId.slice(1), 10);
+    }
+
+    function updateChrome() {
       const step = STEPS[state.stepIndex];
-      const isAr = state.lang === "ar";
+      const qNum = getQuestionNumber(step.id);
 
-      // Hide progress bar on Host, Concept Reveal (so it feels distinct), and Thank You
-      if (step.type === "host" || step.type === "concept" || step.type === "thanks") {
-        progressWrap.classList.add("hidden");
-        footerStepHint.textContent = "";
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+      langToggle.textContent = state.lang === "ar" ? "EN" : "مصري";
+
+      if (qNum) {
+        stepBadge.classList.remove("hidden");
+        stepBadge.textContent = state.lang === "ar" ? `سؤال ${qNum} / 12` : `Q ${qNum} / 12`;
+      } else {
+        stepBadge.classList.add("hidden");
+      }
+
+      const pct = step.type === "done"
+        ? 100
+        : step.type === "intro"
+          ? 0
+          : Math.round((state.stepIndex / (STEPS.length - 2)) * 100);
+      progressFill.style.width = `${pct}%`;
+
+      if (step.type === "done") {
+        navBar.classList.add("hidden");
         return;
       }
 
-      progressWrap.classList.remove("hidden");
-      const done = parseInt(step.id.replace("Q", ""), 10);
-      const pad = String(done).padStart(2, "0");
-      progressLabel.textContent = `${pad} / 12`;
-      const pct = Math.round((done / 12) * 100);
-      progressPct.textContent = `${pct}%`;
-      progressBar.style.width = `${pct}%`;
-      footerStepHint.textContent = isAr ? `${pct}% مكتمل` : `${pct}% complete`;
+      navBar.classList.remove("hidden");
+      backBtn.classList.toggle("hidden", state.stepIndex === 0);
+      backBtn.textContent = state.lang === "ar" ? "رجوع" : "Back";
+
+      if (step.type === "intro") {
+        nextBtn.textContent = state.lang === "ar" ? "ابدأ الاستبيان" : "Start Survey";
+      } else if (step.type === "concept") {
+        nextBtn.textContent = state.lang === "ar" ? "فهمت الفكرة، كمّل" : "Got it, continue";
+      } else if (step.id === "Q12") {
+        nextBtn.textContent = state.submitting
+          ? (state.lang === "ar" ? "جاري الإرسال..." : "Submitting...")
+          : (state.lang === "ar" ? "إرسال الإجابات" : "Submit Answers");
+      } else {
+        nextBtn.textContent = state.lang === "ar" ? "التالي" : "Next";
+      }
+
+      nextBtn.disabled = !isStepComplete(step) || state.submitting;
     }
 
-    // Silent submission (NO raw JSON shown on UI)
-    async function submitSurvey() {
-      recordTime();
-      state.submitting = true;
-      render();
+    function render() {
+      const step = STEPS[state.stepIndex];
+      let html = "";
 
-      const total_time_sec = state.surveyStartTime
-        ? Number(((Date.now() - state.surveyStartTime) / 1000).toFixed(1))
+      if (step.type === "intro") {
+        html = `
+          <section class="step-view">
+            <div class="hero-pill">${state.lang === "ar" ? "استبيان سريع • دقيقتين" : "Quick Survey • 2 Minutes"}</div>
+            <h1 class="q-title" style="font-size:1.55rem;">${state.lang === "ar" ? "مين بعتلك اللينك؟" : "Who invited you?"}</h1>
+            <p class="q-sub">${state.lang === "ar" ? "هياخد منك دقيقتين بالظبط." : "Takes about 2 minutes. No right or wrong answers."}</p>
+            <div class="host-grid">
+              ${HOSTS.map(h => `
+                <button type="button" class="host-card ${state.selected_host === h.id ? "selected" : ""}" data-host="${h.id}">
+                  <span class="host-avatar ${h.cls}">${h.initial}</span>
+                  <span class="host-name">${t(h.name)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "timeline") {
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="timeline-strip">
+              ${step.options.map(opt => `
+                <button type="button" class="timeline-btn ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}">
+                  <span class="timeline-dot"></span>
+                  <span>${t(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "icon-grid") {
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="icon-grid-2">
+              ${step.options.map(opt => `
+                <button type="button" class="visual-card ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}">
+                  <span class="icon-badge ${opt.cls}">${ICONS[opt.icon]}</span>
+                  <span>${t(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "freq") {
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="freq-list">
+              ${step.options.map(opt => `
+                <button type="button" class="freq-card ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}">
+                  <span>${t(opt)}</span>
+                  <span class="freq-bars" aria-hidden="true">
+                    ${[1,2,3,4,5].map(n => `<span class="${n <= opt.level ? "active" : ""}"></span>`).join("")}
+                  </span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "pain") {
+        const picked = state.answers[step.id] || [];
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub" style="margin-bottom:10px;">${t(step.sub)}</p>
+            <div id="painCounter" class="counter-pill">${picked.length} / ${step.maxSelect}</div>
+            <div class="icon-grid-2">
+              ${step.options.map(opt => `
+                <button type="button" class="pain-card ${picked.includes(opt.value) ? "selected" : ""}" data-val="${opt.value}">
+                  <span class="icon-badge ${opt.cls}">${ICONS[opt.icon]}</span>
+                  <span>${t(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "concept") {
+        html = `
+          <section class="step-view">
+            <div class="concept-hero">
+              <div class="concept-badge">
+                <span>✦</span>
+                <span>${state.lang === "ar" ? "فكرة منتج جديد — Britt" : "New Product Concept — Britt"}</span>
+              </div>
+              <h2 class="concept-title">${state.lang === "ar" ? "أقراص غسول فم جافة في جيبك" : "Pocket-Sized Dry Mouthwash Tablets"}</h2>
+              <p class="concept-desc">
+                ${state.lang === "ar"
+                  ? "قرص صغير ناشف بتكسّره بسنانك، وبعدين تاخد بُقّ مية وتمضمض حوالي 30 ثانية. بيشتغل زي غسول البق، ومن غير كحول، وبييجي في علبة صغيرة تتشال في جيبك – من غير كوباية ولا حوض."
+                  : "A small dry tablet you crush between your teeth, then take a sip of water and swish for about 30 seconds. It works like mouthwash, it's alcohol-free, and it comes in a pocket-sized pack — no cup or sink needed."}
+              </p>
+              <div class="storyboard">
+                <div class="story-step">
+                  <span class="icon-badge badge-mint">${ICONS.crush}</span>
+                  <span class="story-num">01</span>
+                  <span class="story-label">${state.lang === "ar" ? "كسّر القرص" : "Crush"}</span>
+                </div>
+                <div class="story-step">
+                  <span class="icon-badge badge-sky">${ICONS.sip}</span>
+                  <span class="story-num">02</span>
+                  <span class="story-label">${state.lang === "ar" ? "بُقّ مية" : "Sip Water"}</span>
+                </div>
+                <div class="story-step">
+                  <span class="icon-badge badge-emerald">${ICONS.swish}</span>
+                  <span class="story-num">03</span>
+                  <span class="story-label">${state.lang === "ar" ? "مضمض 30 ث" : "Swish 30s"}</span>
+                </div>
+              </div>
+              <div class="benefit-pills">
+                <span class="benefit-pill">${state.lang === "ar" ? "بدون كحول" : "Alcohol-Free"}</span>
+                <span class="benefit-pill">${state.lang === "ar" ? "حجم الجيب" : "Pocket-Sized"}</span>
+                <span class="benefit-pill">${state.lang === "ar" ? "من غير حوض" : "No Sink Needed"}</span>
+              </div>
+            </div>
+          </section>
+        `;
+      } else if (step.type === "conviction") {
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="conviction-grid">
+              ${step.options.map(opt => `
+                <button type="button" class="conviction-btn ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}" data-tone="${opt.tone}">
+                  <span>${t(opt)}</span>
+                  <span class="conviction-pill" style="background:${opt.color}; box-shadow:0 0 10px ${opt.color}66;"></span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "scale") {
+        const val = Number(state.answers[step.id] || 0);
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <div class="attr-hero">
+              <span class="icon-badge ${step.cls}">${ICONS[step.icon]}</span>
+              <div class="attr-text">${t(step.attr)}</div>
+            </div>
+            <div class="dot-scale">
+              ${[1,2,3,4,5].map(n => `
+                <button type="button" class="dot-btn ${val === n ? "selected" : ""}" data-val="${n}">
+                  <span>${n}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="scale-labels">
+              <span>${state.lang === "ar" ? "1 = مش مهمة خالص" : "1 = Not important at all"}</span>
+              <span>${state.lang === "ar" ? "5 = مهمة جداً" : "5 = Very important"}</span>
+            </div>
+          </section>
+        `;
+      } else if (step.type === "sku") {
+        const cur = state.answers[step.id];
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="sku-grid">
+              <button type="button" class="sku-card ${cur === "30 tablets for 75 EGP" ? "selected" : ""}" data-val="30 tablets for 75 EGP">
+                <div class="pack-box pack-30">
+                  <span style="font-size:1.25rem;">30</span>
+                  <span style="font-size:0.68rem;">TABS</span>
+                </div>
+                <div class="sku-price">${state.lang === "ar" ? "75 جنيه" : "75 EGP"}</div>
+                <div class="sku-unit">${state.lang === "ar" ? "2.50 جنيه / استخدام" : "2.50 EGP / use"}</div>
+              </button>
+              <button type="button" class="sku-card ${cur === "60 tablets for 135 EGP" ? "selected" : ""}" data-val="60 tablets for 135 EGP">
+                <span class="value-badge">${state.lang === "ar" ? "أفضل قيمة" : "Best Value"}</span>
+                <div class="pack-box pack-60">
+                  <span style="font-size:1.35rem;">60</span>
+                  <span style="font-size:0.68rem;">TABS</span>
+                </div>
+                <div class="sku-price">${state.lang === "ar" ? "135 جنيه" : "135 EGP"}</div>
+                <div class="sku-unit">${state.lang === "ar" ? "2.25 جنيه / استخدام" : "2.25 EGP / use"}</div>
+              </button>
+            </div>
+            <div class="quiet-options">
+              <button type="button" class="quiet-btn ${cur === "Neither – price too high" ? "selected" : ""}" data-val="Neither – price too high">
+                ${state.lang === "ar" ? "ولا واحدة – السعر غالي عليّا" : "Neither – the price is too high for me"}
+              </button>
+              <button type="button" class="quiet-btn ${cur === "Neither – would not buy" ? "selected" : ""}" data-val="Neither – would not buy">
+                ${state.lang === "ar" ? "ولا واحدة – مش هشتري المنتج ده أصلاً" : "Neither – I wouldn't buy this product"}
+              </button>
+            </div>
+          </section>
+        `;
+      } else if (step.type === "vals") {
+        html = `
+          <section class="step-view">
+            <div class="q-eyebrow">${t(step.eyebrow)}</div>
+            <h2 class="q-title">${t(step.title)}</h2>
+            <p class="q-sub">${t(step.sub)}</p>
+            <div class="vals-list">
+              ${step.options.map(opt => `
+                <button type="button" class="vals-card ${state.answers[step.id] === opt.value ? "selected" : ""}" data-val="${opt.value}">
+                  <span class="icon-badge ${opt.cls}">${ICONS[opt.icon]}</span>
+                  <span>${t(opt)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      } else if (step.type === "done") {
+        const host = HOSTS.find(h => h.id === state.selected_host) || HOSTS[0];
+        html = `
+          <section class="step-view">
+            <div class="thankyou-card">
+              <div class="check-orb">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h2 class="q-title" style="margin-bottom:6px;">${state.lang === "ar" ? "تم إرسال إجاباتك بنجاح" : "Your answers are in"}</h2>
+              <p class="q-sub" style="margin-bottom:0;">${state.lang === "ar" ? "شكراً لمشاركتك في استبيان Britt." : "Thank you for participating in the Britt survey."}</p>
+              <div class="thanks-host">${state.lang === "ar" ? `رسالة من ${t(host.name)}` : `A note from ${t(host.name)}`}</div>
+              <p class="thanks-quote">${t(host.msg)}</p>
+            </div>
+          </section>
+        `;
+      }
+
+      appEl.innerHTML = html;
+      bindStepEvents(step);
+      updateChrome();
+    }
+
+    function bindStepEvents(step) {
+      if (step.type === "intro") {
+        appEl.querySelectorAll("[data-host]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selected_host = btn.dataset.host;
+            appEl.querySelectorAll("[data-host]").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            updateChrome();
+          });
+        });
+        return;
+      }
+
+      if (step.type === "pain") {
+        appEl.querySelectorAll("[data-val]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const val = btn.dataset.val;
+            let list = [...(state.answers[step.id] || [])];
+            if (list.includes(val)) {
+              list = list.filter(item => item !== val);
+              btn.classList.remove("selected");
+            } else if (list.length >= step.maxSelect) {
+              const counter = document.getElementById("painCounter");
+              if (counter) {
+                counter.classList.remove("shake");
+                void counter.offsetWidth;
+                counter.classList.add("shake");
+              }
+              return;
+            } else {
+              list.push(val);
+              btn.classList.add("selected");
+            }
+            state.answers[step.id] = list;
+            const counter = document.getElementById("painCounter");
+            if (counter) counter.textContent = `${list.length} / ${step.maxSelect}`;
+            updateChrome();
+          });
+        });
+        return;
+      }
+
+      appEl.querySelectorAll("[data-val]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers[step.id] = step.type === "scale" ? Number(btn.dataset.val) : btn.dataset.val;
+          appEl.querySelectorAll("[data-val]").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          updateChrome();
+        });
+      });
+    }
+
+    async function submitSurvey() {
+      state.submitting = true;
+      updateChrome();
+
+      const totalTimeSec = state.surveyStartTime
+        ? Math.round((Date.now() - state.surveyStartTime) / 1000)
         : 0;
 
       const payload = {
-        timestamp: new Date().toISOString(),
-        selected_host: state.selected_host || "Unknown",
-        language_used: state.lang === "ar" ? "EGY_AR" : "EN",
-        device_type: getDeviceType(),
-        total_time_sec,
-        time_per_question_ms: { ...state.time_per_question_ms },
-        answers: { ...state.answers }
+        selected_host: state.selected_host,
+        language_used: state.lang,
+        device_type: window.innerWidth <= 768 ? "mobile" : "desktop",
+        total_time_sec: totalTimeSec,
+        answers: state.answers,
+        time_per_question_ms: state.time_per_question_ms
       };
 
-      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.trim().length > 0) {
+      if (APPS_SCRIPT_URL) {
         try {
           await fetch(APPS_SCRIPT_URL, {
             method: "POST",
@@ -677,830 +1611,55 @@
             body: JSON.stringify(payload)
           });
         } catch (err) {
-          console.error("Failed to send survey payload:", err);
+          console.error("Submission error:", err);
         }
       } else {
-        console.log("[Britt Survey Telemetry]", payload);
-        await new Promise(r => setTimeout(r, 350));
+        console.log("Demo submission payload:", payload);
       }
 
       state.submitting = false;
-      state.stepIndex = STEPS.findIndex(s => s.type === "thanks");
+      state.stepIndex = STEPS.length - 1;
       render();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Explicit Back / Next / Submit navigation helper
-    function navHtml(canProceed, isFinal, nextAccent = "mint") {
-      const isAr = state.lang === "ar";
-      const backLabel = isAr ? "رجوع" : "Back";
-      const nextLabel = isFinal ? (isAr ? "إرسال" : "Submit") : (isAr ? "التالي" : "Next");
-
-      const activeBtnClass = nextAccent === "coral"
-        ? "bg-gradient-to-r from-[#FB7185] to-[#F43F5E] text-[#091016] shadow-[0_6px_20px_-6px_rgba(251,113,133,0.6)] hover:brightness-110"
-        : nextAccent === "sky"
-          ? "bg-gradient-to-r from-[#38BDF8] to-[#2DD4BF] text-[#091016] shadow-[0_6px_20px_-6px_rgba(56,189,248,0.55)] hover:brightness-110"
-          : "bg-gradient-to-r from-[#2DD4BF] to-[#10B981] text-[#091016] shadow-[0_6px_20px_-6px_rgba(45,212,191,0.55)] hover:brightness-110";
-
-      return `
-        <div class="flex items-center justify-between gap-3 pt-5 border-t border-[#26394A] mt-8">
-          <button id="backBtn" type="button"
-            class="px-5 py-3.5 rounded-xl border border-[#26394A] bg-[#121C26] text-sm font-medium text-[#8FA3B5] hover:text-[#F0F6FC] hover:border-[#39556E] transition-colors">
-            ${backLabel}
-          </button>
-          <button id="nextBtn" type="button" ${!canProceed ? "disabled" : ""}
-            class="flex-1 py-3.5 rounded-xl text-sm font-bold tracking-wide transition-all
-            ${canProceed
-              ? activeBtnClass + " cursor-pointer"
-              : "bg-[#121C26] border border-[#26394A] text-[#5B7083] cursor-not-allowed"}">
-            ${nextLabel}
-          </button>
-        </div>
-      `;
-    }
-
-    function bindNav(canProceed, isFinal) {
-      const backBtn = document.getElementById("backBtn");
-      const nextBtn = document.getElementById("nextBtn");
-
-      if (backBtn) {
-        backBtn.addEventListener("click", () => {
-          if (state.stepIndex > 0) goToStep(state.stepIndex - 1);
-        });
+    backBtn.addEventListener("click", () => {
+      if (state.stepIndex > 0) {
+        recordStepTime();
+        state.stepIndex -= 1;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
-      if (nextBtn) {
-        nextBtn.addEventListener("click", () => {
-          if (!canProceed) return;
-          if (isFinal) {
-            submitSurvey();
-          } else {
-            goToStep(state.stepIndex + 1);
-          }
-        });
-      }
-    }
+    });
 
-    function sectionBadge(label, colorHex, bgRgba, borderRgba) {
-      return `
-        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full border"
-          style="color:${colorHex}; background:${bgRgba}; border-color:${borderRgba};">
-          <span class="w-1.5 h-1.5 rounded-full" style="background:${colorHex};"></span>
-          ${label}
-        </span>
-      `;
-    }
-
-    // =========================================================================
-    // MASTER RENDERER
-    // =========================================================================
-    function render() {
-      updateProgress();
+    nextBtn.addEventListener("click", () => {
       const step = STEPS[state.stepIndex];
-      const isAr = state.lang === "ar";
+      if (!isStepComplete(step)) return;
 
-      if (state.submitting) {
-        app.innerHTML = `
-          <div class="step-enter text-center py-20">
-            <div class="w-8 h-8 border-2 border-[#2DD4BF] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p class="text-sm text-[#8FA3B5]">${isAr ? "جاري الإرسال..." : "Submitting..."}</p>
-          </div>
-        `;
+      if (step.type === "intro" && !state.surveyStartTime) {
+        state.surveyStartTime = Date.now();
+      } else {
+        recordStepTime();
+      }
+
+      if (step.id === "Q12") {
+        submitSurvey();
         return;
       }
 
-      switch (step.type) {
-        case "host": renderHostSelector(); break;
-        case "ageTimeline": renderAgeTimeline(step); break;
-        case "iconGrid": renderIconGrid(step); break;
-        case "freqMeter": renderFreqMeter(step); break;
-        case "problemGrid": renderProblemGrid(step); break;
-        case "concept": renderConcept(); break;
-        case "convictionBar": renderConvictionBar(step); break;
-        case "nodeScale": renderNodeScale(step); break;
-        case "skuMockup": renderSkuMockup(step); break;
-        case "valsGrid": renderValsGrid(step); break;
-        case "thanks": renderThanks(); break;
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // PRE-LAUNCH: Host Selector (Warm copy only, zero disclaimers)
-    // -------------------------------------------------------------------------
-    function renderHostSelector() {
-      const isAr = state.lang === "ar";
-      const sel = state.selected_host;
-
-      const cards = HOSTS.map(h => {
-        const isSel = sel === h.id;
-        return `
-          <button type="button" data-host="${h.id}"
-            class="host-btn v-card py-4 px-4 rounded-xl flex items-center justify-center gap-2.5 text-sm sm:text-base font-semibold"
-            style="${isSel ? `border-color:${h.accent}; background:${h.accent}1A; box-shadow:0 0 0 1px ${h.accent}44, 0 8px 24px -10px ${h.accent}55;` : ""}">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background:${h.accent}; opacity:${isSel ? 1 : 0.65};"></span>
-            <span>${h.name[state.lang]}</span>
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="mb-4">
-            ${sectionBadge("Britt", "#2DD4BF", "rgba(45,212,191,0.1)", "rgba(45,212,191,0.3)")}
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight mb-3 text-[#F0F6FC]">
-            ${isAr ? "مين بعتلك اللينك؟" : "Who invited you?"}
-          </h1>
-          <p class="text-sm sm:text-base text-[#8FA3B5] mb-8">
-            ${isAr ? "هياخد منك دقيقتين بالظبط." : "Takes about 2 minutes. No right or wrong answers."}
-          </p>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-9">
-            ${cards}
-          </div>
-
-          <button id="startBtn" type="button" ${!sel ? "disabled" : ""}
-            class="w-full py-4 rounded-xl text-sm font-bold tracking-wide transition-all
-            ${sel
-              ? "bg-gradient-to-r from-[#2DD4BF] to-[#38BDF8] text-[#091016] shadow-[0_8px_28px_-8px_rgba(45,212,191,0.55)] hover:brightness-110 cursor-pointer"
-              : "bg-[#121C26] border border-[#26394A] text-[#5B7083] cursor-not-allowed"}">
-            ${isAr ? "ابدأ" : "Start"}
-          </button>
-        </div>
-      `;
-
-      app.querySelectorAll(".host-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.selected_host = btn.dataset.host;
-          renderHostSelector();
-        });
-      });
-
-      document.getElementById("startBtn").addEventListener("click", () => {
-        if (!state.selected_host) return;
-        state.surveyStartTime = Date.now();
-        goToStep(1);
-      });
-    }
-
-    // -------------------------------------------------------------------------
-    // Q1: Horizontal Segmented Timeline Strip (Ice Sky Blue theme)
-    // -------------------------------------------------------------------------
-    function renderAgeTimeline(step) {
-      const current = state.answers[step.id];
-      const isAr = state.lang === "ar";
-
-      const segments = step.options.map((opt, idx) => {
-        const isSel = current === opt.value;
-        const borderClass = idx > 0 ? (isAr ? "border-r border-[#26394A]" : "border-l border-[#26394A]") : "";
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="seg-item flex-1 py-5 px-2 text-xs sm:text-sm font-medium text-center ${borderClass} ${isSel ? "selected" : "text-[#C9D6E2] hover:bg-[#182633]"}">
-            ${opt[state.lang]}
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#38BDF8", "rgba(56,189,248,0.12)", "rgba(56,189,248,0.32)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-10 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="mb-2">
-            <div class="flex w-full rounded-2xl border border-[#26394A] bg-[#121C26] overflow-hidden shadow-lg">
-              ${segments}
-            </div>
-            <div class="flex justify-between mt-3 px-1 text-[11px] text-[#8FA3B5] tracking-wide">
-              <span>${isAr ? "أصغر" : "Younger"}</span>
-              <span>${isAr ? "أكبر" : "Older"}</span>
-            </div>
-          </div>
-
-          ${navHtml(Boolean(current), false, "sky")}
-        </div>
-      `;
-
-      app.querySelectorAll(".seg-item").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = btn.dataset.val;
-          renderAgeTimeline(step);
-        });
-      });
-
-      bindNav(Boolean(current), false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q2: 2x3 Visual Icon Cards (Ice Sky Blue theme)
-    // -------------------------------------------------------------------------
-    function renderIconGrid(step) {
-      const isAr = state.lang === "ar";
-      const current = state.answers[step.id];
-
-      const cards = step.options.map(opt => {
-        const isSel = current === opt.value;
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="grid-btn v-card p-4 sm:p-5 rounded-2xl flex flex-col gap-3.5 ${isAr ? "text-right items-end" : "text-left items-start"} ${isSel ? "sel-sky" : ""}">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors"
-              style="${isSel
-                ? "background:rgba(56,189,248,0.2); border-color:#38BDF8; color:#38BDF8;"
-                : "background:#182633; border-color:#26394A; color:#8FA3B5;"}">
-              ${ICONS[opt.icon]}
-            </div>
-            <span class="text-xs sm:text-sm font-medium leading-snug ${isSel ? "text-[#F0F6FC]" : "text-[#C9D6E2]"}">${opt[state.lang]}</span>
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#38BDF8", "rgba(56,189,248,0.12)", "rgba(56,189,248,0.32)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-7 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            ${cards}
-          </div>
-
-          ${navHtml(Boolean(current), false, "sky")}
-        </div>
-      `;
-
-      app.querySelectorAll(".grid-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = btn.dataset.val;
-          renderIconGrid(step);
-        });
-      });
-
-      bindNav(Boolean(current), false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q3: Visual Frequency Meter (Progressive slate -> sky -> teal -> emerald)
-    // -------------------------------------------------------------------------
-    function renderFreqMeter(step) {
-      const isAr = state.lang === "ar";
-      const current = state.answers[step.id];
-      const currentObj = step.options.find(o => o.value === current);
-      const activeLevel = currentObj ? currentObj.level : 0;
-
-      const columns = step.options.map(opt => {
-        const isFilled = activeLevel >= opt.level && activeLevel > 0;
-        const isExact = current === opt.value;
-        const heightPx = 38 + opt.level * 26;
-        const mc = METER_COLORS[opt.level];
-
-        const barStyle = isFilled
-          ? `height:${heightPx}px; background:${mc.grad}; border-color:${mc.border}; box-shadow:0 0 18px ${mc.glow};`
-          : `height:${heightPx}px; background:#182633; border-color:#26394A;`;
-
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="meter-col flex-1 flex flex-col items-center justify-end gap-3 focus:outline-none">
-            <div class="meter-bar w-full rounded-xl border" style="${barStyle}"></div>
-            <span class="text-xs font-mono leading-tight text-center min-h-[20px] ${isExact ? "font-bold text-[#F0F6FC]" : "text-[#8FA3B5]"}">
-              ${opt.level}
-            </span>
-          </button>
-        `;
-      }).join("");
-
-      const activeAccent = currentObj ? METER_COLORS[currentObj.level].border : "#8FA3B5";
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#38BDF8", "rgba(56,189,248,0.12)", "rgba(56,189,248,0.32)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-8 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="p-5 sm:p-6 rounded-2xl border border-[#26394A] bg-[#121C26]">
-            <div class="flex items-end gap-2.5 sm:gap-4 h-[196px]">
-              ${columns}
-            </div>
-            <div class="mt-4 pt-4 border-t border-[#26394A] flex items-center justify-between gap-2 min-h-[26px]">
-              <span class="text-sm font-semibold" style="color:${currentObj ? activeAccent : "#8FA3B5"};">
-                ${currentObj ? currentObj[state.lang] : (isAr ? "اضغط على مستوى الاستخدام" : "Tap a bar to select frequency")}
-              </span>
-              ${currentObj ? `<span class="text-xs font-mono px-2 py-0.5 rounded-full border border-[#26394A] bg-[#182633] text-[#F0F6FC]">${currentObj.level} / 5</span>` : ""}
-            </div>
-          </div>
-
-          ${navHtml(Boolean(current), false, "mint")}
-        </div>
-      `;
-
-      app.querySelectorAll(".meter-col").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = btn.dataset.val;
-          renderFreqMeter(step);
-        });
-      });
-
-      bindNav(Boolean(current), false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q4: 2-Column Visual Problem Grid (Coral/Rose theme, Max 2 + Shake)
-    // -------------------------------------------------------------------------
-    function renderProblemGrid(step) {
-      const isAr = state.lang === "ar";
-      const selected = Array.isArray(state.answers[step.id]) ? state.answers[step.id] : [];
-
-      const items = step.options.map(opt => {
-        const isSel = selected.includes(opt.value);
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="prob-btn v-card p-4 rounded-xl flex items-center gap-3.5 ${isAr ? "text-right" : "text-left"} ${isSel ? "sel-coral" : ""}">
-            <span class="w-9 h-9 rounded-lg shrink-0 flex items-center justify-center border transition-colors"
-              style="${isSel
-                ? "background:rgba(251,113,133,0.22); border-color:#FB7185; color:#FB7185;"
-                : "background:#182633; border-color:#26394A; color:#8FA3B5;"}">
-              ${ICONS[opt.icon]}
-            </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug ${isSel ? "text-[#F0F6FC]" : "text-[#C9D6E2]"}">${opt[state.lang]}</span>
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#FB7185", "rgba(251,113,133,0.12)", "rgba(251,113,133,0.34)")}
-            <div class="flex items-center gap-2">
-              <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-              <span id="q4Counter" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full border border-[#FB7185]/45 bg-[#FB7185]/15 text-[#FB7185]">
-                ${selected.length} / ${step.max}
-              </span>
-            </div>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-6 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${items}
-          </div>
-
-          <p id="q4Warn" class="text-xs text-[#FB7185] mt-3 min-h-[16px] font-medium"></p>
-
-          ${navHtml(selected.length > 0, false, "coral")}
-        </div>
-      `;
-
-      app.querySelectorAll(".prob-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const val = btn.dataset.val;
-          let next = [...selected];
-          if (next.includes(val)) {
-            next = next.filter(v => v !== val);
-          } else {
-            if (next.length >= step.max) {
-              btn.classList.remove("shake");
-              void btn.offsetWidth;
-              btn.classList.add("shake");
-              const warn = document.getElementById("q4Warn");
-              warn.textContent = isAr ? "يمكنك اختيار نقطتين بحد أقصى." : "Maximum of 2 selections reached.";
-              return;
-            }
-            next.push(val);
-          }
-          state.answers[step.id] = next;
-          renderProblemGrid(step);
-        });
-      });
-
-      bindNav(selected.length > 0, false);
-    }
-
-    // -------------------------------------------------------------------------
-    // CONCEPT REVEAL PAGE (Completely distinct hero layout — NOT a question)
-    // -------------------------------------------------------------------------
-    function renderConcept() {
-      const isAr = state.lang === "ar";
-      const arrow = isAr ? "←" : "→";
-
-      app.innerHTML = `
-        <div class="step-enter w-full flex flex-col items-center">
-          <!-- Glowing centered eyebrow badge (No Q number or fraction) -->
-          <div class="mb-5">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] border border-[#2DD4BF]/50 bg-[#2DD4BF]/12 text-[#2DD4BF] shadow-[0_0_24px_rgba(45,212,191,0.28)]">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF] animate-pulse"></span>
-              ${isAr ? "فكرة منتج جديد" : "PRODUCT REVEAL • NEW IDEA"}
-            </span>
-          </div>
-
-          <!-- Elevated Full-Width Hero Showcase Card -->
-          <div class="concept-hero w-full rounded-3xl overflow-hidden mb-6">
-            <!-- Rich gradient header -->
-            <div class="px-6 sm:px-8 pt-7 pb-6 bg-gradient-to-r from-[#2DD4BF]/20 via-[#38BDF8]/15 to-[#10B981]/20 border-b border-[#26394A]/80 text-center">
-              <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] via-[#38BDF8] to-[#10B981] mb-2">
-                Britt
-              </h2>
-              <p class="text-xs sm:text-sm font-medium text-[#C9D6E2]">
-                ${isAr ? "أقراص غسول فم ناشفة في جيبك" : "Dry crushable mouthwash tablets"}
-              </p>
-            </div>
-
-            <div class="p-6 sm:p-8">
-              <!-- Bold 3-Step Visual Storyboard with distinct colored medallions -->
-              <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-7">
-                <!-- Step 1: Teal Medallion -->
-                <div class="flex flex-col items-center text-center gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#121C26]/90 border border-[#2DD4BF]/30">
-                  <div class="w-14 h-14 rounded-2xl bg-[#2DD4BF]/15 border border-[#2DD4BF]/50 text-[#2DD4BF] flex items-center justify-center shadow-[0_0_20px_rgba(45,212,191,0.22)]">
-                    ${ICONS.crush}
-                  </div>
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#2DD4BF]">01</span>
-                  <span class="text-xs sm:text-sm font-bold text-[#F0F6FC]">${isAr ? "كسّره بسنانك" : "Crush"}</span>
-                </div>
-
-                <!-- Step 2: Sky Blue Medallion -->
-                <div class="flex flex-col items-center text-center gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#121C26]/90 border border-[#38BDF8]/30">
-                  <div class="w-14 h-14 rounded-2xl bg-[#38BDF8]/15 border border-[#38BDF8]/50 text-[#38BDF8] flex items-center justify-center shadow-[0_0_20px_rgba(56,189,248,0.22)]">
-                    ${ICONS.sip}
-                  </div>
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#38BDF8]">02</span>
-                  <span class="text-xs sm:text-sm font-bold text-[#F0F6FC]">${isAr ? "بُقّ مية" : "Sip water"}</span>
-                </div>
-
-                <!-- Step 3: Emerald Medallion -->
-                <div class="flex flex-col items-center text-center gap-2.5 p-3 sm:p-4 rounded-2xl bg-[#121C26]/90 border border-[#10B981]/30">
-                  <div class="w-14 h-14 rounded-2xl bg-[#10B981]/15 border border-[#10B981]/50 text-[#10B981] flex items-center justify-center shadow-[0_0_20px_rgba(16,185,129,0.22)]">
-                    ${ICONS.swish}
-                  </div>
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-[#10B981]">03</span>
-                  <span class="text-xs sm:text-sm font-bold text-[#F0F6FC]">${isAr ? "مضمض 30 ث" : "Swish 30s"}</span>
-                </div>
-              </div>
-
-              <!-- Concept Description -->
-              <p class="text-sm sm:text-base leading-relaxed text-[#E2ECF5] text-center max-w-lg mx-auto mb-6">
-                ${isAr
-                  ? "دي فكرة منتج جديد: قرص صغير ناشف بتكسّره بسنانك، وبعدين تاخد بُقّ مية وتمضمض حوالي 30 ثانية. بيشتغل زي غسول البق، ومن غير كحول، وبييجي في علبة صغيرة تتشال في جيبك – من غير كوباية ولا حوض."
-                  : "Here's a new product idea: a small dry tablet you crush between your teeth, then take a sip of water and swish for about 30 seconds. It works like mouthwash, it's alcohol-free, and it comes in a small pack that fits in your pocket – no cup or sink needed."}
-              </p>
-
-              <!-- 3 Clean Benefit Pills -->
-              <div class="flex flex-wrap items-center justify-center gap-2">
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#10B981]/12 border border-[#10B981]/35 text-[#34D399]">
-                  ${isAr ? "من غير كحول" : "Alcohol-free"}
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2DD4BF]/12 border border-[#2DD4BF]/35 text-[#2DD4BF]">
-                  ${isAr ? "يتشال في جيبك" : "Fits in your pocket"}
-                </span>
-                <span class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#38BDF8]/12 border border-[#38BDF8]/35 text-[#38BDF8]">
-                  ${isAr ? "من غير حوض أو كوباية" : "No sink or cup needed"}
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- High-Contrast Full-Width CTA -->
-          <button id="conceptContinueBtn" type="button"
-            class="w-full py-4 rounded-2xl text-sm sm:text-base font-bold tracking-wide bg-gradient-to-r from-[#2DD4BF] via-[#38BDF8] to-[#10B981] text-[#091016] shadow-[0_10px_30px_-8px_rgba(45,212,191,0.55)] hover:brightness-110 transition-all cursor-pointer">
-            ${isAr ? `فهمت الفكرة — اسألني عن Britt ${arrow}` : `Got it — Ask me about Britt ${arrow}`}
-          </button>
-
-          <!-- Subtle Back Link -->
-          <button id="conceptBackBtn" type="button"
-            class="mt-4 text-xs font-medium text-[#8FA3B5] hover:text-[#F0F6FC] transition-colors">
-            ${isAr ? "رجوع" : "Back"}
-          </button>
-        </div>
-      `;
-
-      document.getElementById("conceptContinueBtn").addEventListener("click", () => {
-        goToStep(state.stepIndex + 1);
-      });
-      document.getElementById("conceptBackBtn").addEventListener("click", () => {
-        goToStep(state.stepIndex - 1);
-      });
-    }
-
-    // -------------------------------------------------------------------------
-    // Q5: Semantic 5-Step Conviction Bar (Rose -> Coral -> Amber -> Sky -> Emerald)
-    // -------------------------------------------------------------------------
-    function renderConvictionBar(step) {
-      const isAr = state.lang === "ar";
-      const current = state.answers[step.id];
-      const activeObj = step.options.find(o => o.value === current);
-      const activeColor = current ? SCALE_COLORS[current] : null;
-
-      const segs = step.options.map(opt => {
-        const sc = SCALE_COLORS[opt.value];
-        const isActive = current && opt.value <= current;
-        const isExact = current === opt.value;
-        const styleStr = isActive
-          ? `background:${sc.hex}; border-color:${sc.hex}; color:#091016; ${isExact ? `box-shadow:0 0 22px ${sc.hex}66;` : ""}`
-          : `background:#121C26; border-color:#26394A; color:#8FA3B5;`;
-
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="conv-seg flex-1 h-14 sm:h-16 rounded-xl border text-base sm:text-lg font-bold"
-            style="${styleStr}">
-            ${opt.value}
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#2DD4BF", "rgba(45,212,191,0.12)", "rgba(45,212,191,0.34)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-9 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="flex items-center gap-2 sm:gap-2.5 mb-3">
-            ${segs}
-          </div>
-
-          <div class="flex justify-between text-[11px] font-medium mb-6">
-            <span class="text-[#FB7185]">${step.options[0][state.lang]}</span>
-            <span class="text-[#10B981]">${step.options[4][state.lang]}</span>
-          </div>
-
-          <div class="p-4 rounded-xl border text-center min-h-[56px] flex items-center justify-center transition-colors"
-            style="${activeColor
-              ? `background:${activeColor.bg}; border-color:${activeColor.border}; color:${activeColor.hex};`
-              : "background:#121C26; border-color:#26394A; color:#8FA3B5;"}">
-            <span class="text-sm sm:text-base font-bold">
-              ${activeObj ? activeObj[state.lang] : (isAr ? "اختار من 1 لـ 5" : "Select a rating from 1 to 5")}
-            </span>
-          </div>
-
-          ${navHtml(Boolean(current), false, current && current <= 2 ? "coral" : current === 4 ? "sky" : "mint")}
-        </div>
-      `;
-
-      app.querySelectorAll(".conv-seg").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = Number(btn.dataset.val);
-          renderConvictionBar(step);
-        });
-      });
-
-      bindNav(Boolean(current), false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q6–Q10: Tactile 5-Node Connected Scale (Rose -> Amber -> Teal/Emerald)
-    // -------------------------------------------------------------------------
-    function renderNodeScale(step) {
-      const isAr = state.lang === "ar";
-      const val = Number(state.answers[step.id] || 0);
-      const fillPct = val > 1 ? ((val - 1) / 4) * 100 : 0;
-
-      const nodes = [1, 2, 3, 4, 5].map(n => {
-        const sc = SCALE_COLORS[n];
-        const isFilled = val >= n && val > 0;
-        const isExact = val === n;
-        const styleStr = isFilled
-          ? `background:${sc.hex}; border-color:${sc.hex}; color:#091016; ${isExact ? `box-shadow:0 0 22px ${sc.hex}77;` : ""}`
-          : `background:#091016; border-color:#39556E; color:#C9D6E2;`;
-
-        return `
-          <button type="button" data-val="${n}"
-            class="node-btn relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 text-base font-bold flex items-center justify-center ${isExact ? "current" : ""}"
-            style="${styleStr}">
-            ${n}
-          </button>
-        `;
-      }).join("");
-
-      const badgeColor = val ? SCALE_COLORS[val].hex : "#2DD4BF";
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-5">
-            ${sectionBadge(step.section[state.lang], badgeColor, `${badgeColor}1F`, `${badgeColor}55`)}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-
-          <div class="w-14 h-14 rounded-2xl border border-[#2DD4BF]/35 bg-[#2DD4BF]/12 text-[#2DD4BF] flex items-center justify-center mb-5 shadow-[0_0_20px_rgba(45,212,191,0.18)]">
-            ${ICONS[step.icon]}
-          </div>
-
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-11 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="relative flex items-center justify-between px-1 mb-4">
-            <div class="absolute left-7 right-7 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-[#182633] z-0 overflow-hidden">
-              <div class="h-full transition-all duration-200 bg-gradient-to-r from-[#FB7185] via-[#F59E0B] to-[#10B981] ${isAr ? "ml-auto" : ""}" style="width: ${fillPct}%"></div>
-            </div>
-            ${nodes}
-          </div>
-
-          <div class="flex items-center justify-between text-xs font-medium mt-3">
-            <span class="text-[#FB7185]">${isAr ? "مش مهم خالص" : "Not important"}</span>
-            <span class="text-[#F59E0B]">${isAr ? "متوسط" : "Neutral"}</span>
-            <span class="text-[#10B981]">${isAr ? "مهم جدًا" : "Very important"}</span>
-          </div>
-
-          ${navHtml(val > 0, false, "mint")}
-        </div>
-      `;
-
-      app.querySelectorAll(".node-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = Number(btn.dataset.val);
-          renderNodeScale(step);
-        });
-      });
-
-      bindNav(val > 0, false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q11: Product Pack Mockup Cards (Sky vs Emerald Best Value + Amber badge)
-    // -------------------------------------------------------------------------
-    function renderSkuMockup(step) {
-      const isAr = state.lang === "ar";
-      const current = state.answers[step.id];
-
-      const packCards = step.packs.map(p => {
-        const isSel = current === p.value;
-        const isBest = p.tone === "emerald";
-        const selClass = isBest ? "sel-emerald" : "sel-sky";
-        const dotColor = isBest ? "#10B981" : "#38BDF8";
-
-        const dots = Array.from({ length: p.dots })
-          .map(() => `<span class="w-2.5 h-2.5 rounded-full" style="background:${dotColor}; opacity:${isSel ? 1 : 0.72}; box-shadow:0 0 6px ${dotColor}55;"></span>`)
-          .join("");
-
-        return `
-          <button type="button" data-val="${p.value}"
-            class="sku-btn v-card p-5 rounded-2xl flex flex-col justify-between gap-5 ${isAr ? "text-right" : "text-left"} ${isSel ? selClass : ""}">
-            <div class="w-full flex items-center justify-between gap-2">
-              <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#8FA3B5]">${p.count} TABS</span>
-              ${p.badge
-                ? `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F59E0B]/18 border border-[#F59E0B]/55 text-[#FBBF24]">${p.badge[state.lang]}</span>`
-                : `<span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#38BDF8]/12 border border-[#38BDF8]/30 text-[#38BDF8]">${isAr ? "تجربة" : "Starter"}</span>`}
-            </div>
-
-            <!-- CSS/SVG Pack Mockup -->
-            <div class="w-full py-5 px-4 rounded-xl border border-[#26394A] bg-[#0D151D] flex flex-col items-center gap-3">
-              <div class="grid ${p.count === "60" ? "grid-cols-6" : "grid-cols-3"} gap-2">
-                ${dots}
-              </div>
-              <span class="text-[11px] font-bold tracking-[0.22em] uppercase" style="color:${dotColor};">BRITT</span>
-            </div>
-
-            <div>
-              <div class="text-2xl font-bold leading-tight mb-1 text-[#F0F6FC]">${p.price[state.lang]}</div>
-              <div class="text-xs text-[#C9D6E2]">${p.title[state.lang]}</div>
-              <div class="text-xs mt-1.5 font-mono font-semibold" style="color:${dotColor};">${p.sub[state.lang]}</div>
-            </div>
-          </button>
-        `;
-      }).join("");
-
-      const neitherRows = step.neither.map(n => {
-        const isSel = current === n.value;
-        return `
-          <button type="button" data-val="${n.value}"
-            class="sku-btn v-card w-full py-3.5 px-4 rounded-xl text-sm font-medium ${isAr ? "text-right" : "text-left"} ${isSel ? "sel-coral" : "text-[#8FA3B5]"}">
-            ${n[state.lang]}
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#10B981", "rgba(16,185,129,0.12)", "rgba(16,185,129,0.34)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-7 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-3">
-            ${packCards}
-          </div>
-
-          <div class="flex flex-col gap-2">
-            ${neitherRows}
-          </div>
-
-          ${navHtml(Boolean(current), false, "mint")}
-        </div>
-      `;
-
-      app.querySelectorAll(".sku-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = btn.dataset.val;
-          renderSkuMockup(step);
-        });
-      });
-
-      bindNav(Boolean(current), false);
-    }
-
-    // -------------------------------------------------------------------------
-    // Q12: 4 Minimalist VALS Lifestyle Cards with distinct accent emblems
-    // -------------------------------------------------------------------------
-    function renderValsGrid(step) {
-      const isAr = state.lang === "ar";
-      const current = state.answers[step.id];
-
-      const cards = step.options.map(opt => {
-        const isSel = current === opt.value;
-        return `
-          <button type="button" data-val="${opt.value}"
-            class="vals-btn v-card p-5 rounded-2xl flex items-start gap-4 ${isAr ? "text-right" : "text-left"} ${isSel ? opt.selClass : ""}">
-            <span class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center border"
-              style="${isSel
-                ? `background:${opt.accent}24; border-color:${opt.accent}; color:${opt.accent};`
-                : `background:#182633; border-color:#26394A; color:${opt.accent};`}">
-              ${ICONS[opt.icon]}
-            </span>
-            <span class="text-sm font-medium leading-relaxed pt-1 ${isSel ? "text-[#F0F6FC]" : "text-[#C9D6E2]"}">${opt[state.lang]}</span>
-          </button>
-        `;
-      }).join("");
-
-      app.innerHTML = `
-        <div class="step-enter w-full">
-          <div class="flex items-center justify-between mb-4">
-            ${sectionBadge(step.section[state.lang], "#2DD4BF", "rgba(45,212,191,0.12)", "rgba(45,212,191,0.34)")}
-            <span class="text-[11px] font-mono text-[#8FA3B5]">${step.tag[state.lang]}</span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-7 text-[#F0F6FC]">${step.question[state.lang]}</h2>
-
-          <div class="grid grid-cols-1 gap-3">
-            ${cards}
-          </div>
-
-          ${navHtml(Boolean(current), true, "mint")}
-        </div>
-      `;
-
-      app.querySelectorAll(".vals-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.answers[step.id] = btn.dataset.val;
-          renderValsGrid(step);
-        });
-      });
-
-      bindNav(Boolean(current), true);
-    }
-
-    // -------------------------------------------------------------------------
-    // END SCREEN: Clean Minimalist Thank You Card (NO tilt, NO JSON, NO personas)
-    // -------------------------------------------------------------------------
-    function renderThanks() {
-      const isAr = state.lang === "ar";
-      const host = HOSTS.find(h => h.id === state.selected_host) || HOSTS[0];
-
-      app.innerHTML = `
-        <div class="step-enter w-full flex flex-col items-center">
-          <div class="w-full max-w-lg rounded-3xl border bg-[#121C26] p-8 sm:p-10 relative overflow-hidden"
-            style="border-color:${host.accent}55; box-shadow:0 20px 50px -20px ${host.accent}40;">
-            <div class="flex items-center justify-between mb-8">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full" style="background-color:${host.accent}; box-shadow:0 0 10px ${host.accent};"></span>
-                <span class="text-[11px] font-bold uppercase tracking-[0.22em]" style="color:${host.accent};">
-                  ${isAr ? "تم الاستلام" : "Thank You"}
-                </span>
-              </div>
-              <svg width="30" height="30" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                <circle cx="14" cy="14" r="12" stroke="${host.accent}" stroke-opacity="0.35" stroke-width="1.4"/>
-                <path d="M9.5 14.5l3 3 6-6.5" stroke="${host.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-
-            <p class="text-lg sm:text-xl font-medium leading-relaxed text-[#F0F6FC] mb-8">
-              “${host.message[state.lang]}”
-            </p>
-
-            <div class="pt-5 border-t border-[#26394A] flex items-center justify-between">
-              <span class="text-sm font-bold tracking-wide text-[#F0F6FC]">— ${host.name[state.lang]}</span>
-              <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2DD4BF]">BRITT</span>
-            </div>
-          </div>
-
-          <button id="restartBtn" type="button"
-            class="mt-7 text-xs font-medium tracking-wide text-[#8FA3B5] hover:text-[#2DD4BF] underline underline-offset-4 transition-colors">
-            ${isAr ? "إعادة من الأول" : "Start over"}
-          </button>
-        </div>
-      `;
-
-      document.getElementById("restartBtn").addEventListener("click", () => {
-        state.stepIndex = 0;
-        state.selected_host = "";
-        state.answers = {};
-        state.time_per_question_ms = {};
-        state.stepStartTime = null;
-        state.surveyStartTime = null;
-        render();
-      });
-    }
-
-    // Initialize app
+      state.stepIndex += 1;
+      state.stepStartTime = Date.now();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    langToggle.addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      render();
+    });
+
+    // Init
+    state.stepStartTime = Date.now();
     render();
   </script>
 </body>
